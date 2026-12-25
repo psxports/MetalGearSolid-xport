@@ -1,0 +1,154 @@
+#include "batch.h"
+
+uint32 sub_8003C630(uint32 cursor_address, uint32 style)
+{
+    sint32 count;
+    sint32 rows;
+    sint32 phase;
+    sint32 width;
+    uint32 color;
+    uint32 first_packet;
+    uint32 left_packet;
+    uint32 right_packet;
+    uint32 clut;
+    uint32 texture;
+    uint32 ordering_address;
+    uint32 tag;
+    uint32 head;
+    uint32 x;
+    uint32 y;
+    uint32 row;
+    uint32 value;
+    uint32 word0;
+    uint32 word1;
+    uint32 word2;
+    uint32 word3;
+    uint32 result;
+
+    FUNCTION_MARKER(0x8003C630, "SLUS_005.94");
+    count = r_s32(0x800ADC38);
+    color = r_u32(0x800A0B0C + (style << 2));
+    rows = count < 8 ? count : 7;
+    first_packet = r_u32(cursor_address);
+    w_u32(cursor_address, first_packet + 20);
+    clut = r_u16(0x800ADC20);
+    w_u16(first_packet + 8, 0xFFE4);
+    w_u16(first_packet + 10, ((uint32)rows << 1) + 4);
+    w_u16(first_packet + 14, clut);
+    texture = r_u8(0x800A0A88);
+    w_u8(first_packet + 12, texture);
+    count = r_s32(0x800ADC38);
+    texture = r_u8(0x800A0A89);
+    w_u8(first_packet + 3, 4);
+    w_u16(first_packet + 18, 1);
+    w_u32(first_packet + 4, color);
+    w_u8(first_packet + 7, 0x66);
+    w_u8(first_packet + 13, texture + count % 16);
+    ordering_address = r_u32(cursor_address + 4);
+    tag = r_u32(first_packet);
+    head = r_u32(ordering_address);
+    w_u32(first_packet, (tag & 0xFF000000) | (head & 0x00FFFFFF));
+    ordering_address = r_u32(cursor_address + 4);
+    width = r_s32(0x800ADC3C);
+    head = r_u32(ordering_address);
+    w_u32(ordering_address, (head & 0xFF000000) | (first_packet & 0x00FFFFFF));
+    if (width < 29)
+        w_u16(first_packet + 16, width);
+    else
+    {
+        w_u16(first_packet + 16, 28);
+        right_packet = r_u32(cursor_address);
+        w_u32(cursor_address, right_packet + 20);
+        word0 = r_u32(first_packet);
+        word1 = r_u32(first_packet + 4);
+        word2 = r_u32(first_packet + 8);
+        word3 = r_u32(first_packet + 12);
+        w_u32(right_packet, word0);
+        w_u32(right_packet + 4, word1);
+        w_u32(right_packet + 8, word2);
+        w_u32(right_packet + 12, word3);
+        value = r_u32(first_packet + 16);
+        w_u32(right_packet + 16, value);
+        value = r_u32(0x800ADC38) + 3;
+        phase = (sint32)value % 16;
+        texture = r_u8(0x800A0A89);
+        x = r_u16(right_packet + 8);
+        w_u8(right_packet + 13, texture + phase);
+        value = r_u32(0x800ADC3C) - 28;
+        w_u16(right_packet + 8, x + 28);
+        w_u16(right_packet + 16, value);
+        ordering_address = r_u32(cursor_address + 4);
+        tag = r_u32(right_packet);
+        head = r_u32(ordering_address);
+        w_u32(right_packet, (tag & 0xFF000000) | (head & 0x00FFFFFF));
+        ordering_address = r_u32(cursor_address + 4);
+        head = r_u32(ordering_address);
+        w_u32(ordering_address, (head & 0xFF000000) | (right_packet & 0x00FFFFFF));
+    }
+    for (row = 1; (sint32)row <= rows; ++row)
+    {
+        left_packet = r_u32(cursor_address);
+        w_u32(cursor_address, left_packet + 20);
+        word0 = r_u32(first_packet);
+        word1 = r_u32(first_packet + 4);
+        word2 = r_u32(first_packet + 8);
+        word3 = r_u32(first_packet + 12);
+        w_u32(left_packet, word0);
+        w_u32(left_packet + 4, word1);
+        w_u32(left_packet + 8, word2);
+        w_u32(left_packet + 12, word3);
+        value = r_u32(first_packet + 16);
+        w_u32(left_packet + 16, value);
+        y = r_u16(first_packet + 10);
+        value = r_u32(0x800ADC38);
+        w_u16(left_packet + 16, 28);
+        value = value - row + 16;
+        w_u16(left_packet + 10, y - (row << 1));
+        phase = (sint32)value % 16;
+        texture = r_u8(0x800A0A89);
+        w_u8(left_packet + 13, texture + phase);
+        ordering_address = r_u32(cursor_address + 4);
+        tag = r_u32(left_packet);
+        head = r_u32(ordering_address);
+        w_u32(left_packet, (tag & 0xFF000000) | (head & 0x00FFFFFF));
+        ordering_address = r_u32(cursor_address + 4);
+        head = r_u32(ordering_address);
+        w_u32(ordering_address, (head & 0xFF000000) | (left_packet & 0x00FFFFFF));
+        right_packet = r_u32(cursor_address);
+        w_u32(cursor_address, right_packet + 20);
+        word0 = r_u32(left_packet);
+        word1 = r_u32(left_packet + 4);
+        word2 = r_u32(left_packet + 8);
+        word3 = r_u32(left_packet + 12);
+        w_u32(right_packet, word0);
+        w_u32(right_packet + 4, word1);
+        w_u32(right_packet + 8, word2);
+        w_u32(right_packet + 12, word3);
+        value = r_u32(left_packet + 16);
+        w_u32(right_packet + 16, value);
+        value = r_u32(0x800ADC38);
+        w_u16(right_packet + 16, 28);
+        value = value - row + 19;
+        phase = (sint32)value % 16;
+        texture = r_u8(0x800A0A89);
+        x = r_u16(right_packet + 8);
+        w_u8(right_packet + 13, texture + phase);
+        w_u16(right_packet + 8, x + 28);
+        ordering_address = r_u32(cursor_address + 4);
+        tag = r_u32(right_packet);
+        head = r_u32(ordering_address);
+        w_u32(right_packet, (tag & 0xFF000000) | (head & 0x00FFFFFF));
+        ordering_address = r_u32(cursor_address + 4);
+        head = r_u32(ordering_address);
+        w_u32(ordering_address, (head & 0xFF000000) | (right_packet & 0x00FFFFFF));
+    }
+    result = r_u32(0x800ADC3C) + 1;
+    w_u32(0x800ADC3C, result);
+    if ((sint32)result < 57)
+        return 1;
+    result = r_u32(0x800ADC38);
+    w_u32(0x800ADC3C, 0);
+    ++result;
+    w_u32(0x800ADC38, result);
+    return result;
+}
