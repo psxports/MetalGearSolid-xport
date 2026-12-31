@@ -59,7 +59,6 @@ uint32 sub_800446C4(uint32 actor_address, uint32 context_address);
 
 /* src/batch_11.c */
 uint32 sub_8009114C(void);
-uint32 sub_800176AC(uint32 mask_size);
 uint32 sub_8003B284(uint32 actor_address, uint32 ordering_address, XportMemoryRef descriptor, uint32 x, uint32 y, uint32 center_color, uint32 edge_color, uint32 scale);
 
 /* src/batch_13.c */
@@ -191,7 +190,6 @@ uint32 graphics_create_object(uint32 resource_address, uint32 flags, uint32 chan
 
 uint32 graphics_enqueue_object(uint32 object_address);
 
-uint32 sub_800219DC(uint32 parameter_address);
 
 uint32 sub_80028104(uint32 current_address, uint32 target_address, uint32 step, uint32 count);
 
@@ -199,11 +197,8 @@ uint32 sub_80039FD4(void);
 
 uint32 sub_8003A10C(uint32 stream, uint32 flags);
 
-uint32 sub_8001E310(uint32 texture_code);
 
-uint32 sub_8001C50C(uint32 mode, uint32 count, uint32 channel, uint32 vertices_address, uint32 parameter_address);
 
-uint32 sub_800189C0(uint32 primitive_address);
 
 uint32 sub_800176DC(uint32 mask_size);
 
@@ -211,7 +206,6 @@ uint32 sub_80018D4C(uint32 index, uint32 callback_address);
 
 uint32 sub_80034BDC(uint32 block_address, uint32 incoming_result);
 
-uint32 sub_8001543C(uint32 actor_address);
 
 uint32 sub_8001B0F0(uint32 object_address, uint32 buffer_index, uint32 incoming_result);
 
@@ -239,8 +233,37 @@ uint32 sub_800276FC(uint32 control_address, uint32 position_parameter, uint32 di
 
 uint32 sub_80027784(uint32 control_address, uint32 attribute, uint32 incoming_result);
 
-uint32 sub_8002ED58(uint32 target_address, uint32 position_address);
 
-uint32 sub_8002F614(uint32 target_address, uint32 first, uint32 second, uint32 third, uint32 fourth, uint32 vector_address);
+
+uint32 sub_8007BDA0(uint32 count, uint32 vertices_address);
+
+void sub_8001C904(uint32 input_address, uint32 output_address, uint32 count);
+
+uint32 sub_8001B384(uint32 record_address, uint32 buffer_index, uint32 incoming_result);
+
+uint32 sub_8005F5F0(uint32 sequence_address, uint32 flags);
+
+uint32 sub_80017494(XportMemoryRef first, XportMemoryRef second);
+
+uint32 sub_8001AD44(uint32 position_address, uint32 output_address);
+
+sint32 sub_800278D0(sint32 current, sint32 target);
+sint32 sub_80027930(sint32 current, sint32 target);
+sint32 sub_800279EC(sint32 current, sint32 target, sint32 factor);
+
+sint32 sub_800278FC(sint32 current, sint32 target);
+
+uint32 sub_80021A2C(uint32 parameter_address, XportMemoryRef destination);
+
+uint32 sub_8007BB34(uint32 setup_callback, uint32 pixel_callback);
+
+uint32 sub_8007BB84(void);
+
+uint32 sub_80034898(uint32 position_address, uint32 sound_code, sint32 mode);
+
+uint32 sub_80017310(XportMemoryRef first, XportMemoryRef second, XportMemoryRef output);
+
+
+uint32 sub_8003A92C(void);
 
 #endif

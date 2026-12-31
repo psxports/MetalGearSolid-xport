@@ -28,4 +28,42 @@ uint32 sub_800CCEA0(uint32 actor_address);
 
 uint32 sub_800CCF94(uint32 actor_address);
 
+uint32 sub_800C899C(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+uint32 sub_800C9784(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800C9070(uint32 container_address, uint32 point_address, uint32 identifier);
+uint32 sub_800C9154(uint32 container_address, uint32 point_address);
+
+static uint32 sub_800C9280(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+
+static uint32 sub_800C9470(uint32 actor_address);
+uint32 sub_800C8CF4(uint32 pose_address, uint32 selector, sint32 identifier, sint32 index, uint32 resource_address);
+uint32 sub_800C9348(uint32 actor_address);
+uint32 sub_800C93D8(void);
+
+
+uint32 sub_800C8A9C(uint32 actor_address, uint32 pose_address, uint32 selector, uint32 identifier);
+
+uint32 sub_800C890C(uint32 actor_address);
+
+uint32 sub_800C9C48(uint32 actor_address);
+uint32 sub_800C9E78(uint32 actor_address);
+uint32 sub_800C9F30(uint32 actor_address);
+
+static uint32 sub_800CAB2C_ending(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800CB280(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800CB39C(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800CB44C(uint32 saved_argument);
+
+uint32 sub_800C9FF8(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+
+uint32 sub_800CA23C(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+
+static uint32 sub_800CB0E4(uint32 actor_address);
+uint32 sub_800CA98C(void);
+
+uint32 sub_800CE784(uint32 packet_address);
+
 #endif

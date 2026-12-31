@@ -511,7 +511,7 @@ uint32 sub_800CD34C(uint32 actor_address, uint32 incoming_result);
 uint32 sub_800DA920(uint32 actor_address, uint32 duration, uint32 red, uint32 green, uint32 blue);
 uint32 sub_800D6D4C(uint32 actor_address);
 uint32 sub_800CCE80(uint32 actor_address);
-uint32 sub_800D8A18(uint32 message_id, uint32 candidate_count, XportMemoryRef codes);
+uint32 sub_800DA6C4(uint32 message_id, uint32 candidate_count, XportMemoryRef codes);
 
 uint32 sub_800D4A28(void);
 
@@ -533,15 +533,15 @@ uint32 sub_800C9BCC(uint32 actor_address, uint32 argument, uint32 context);
 
 uint32 sub_800C9EAC(uint32 argument, uint32 context);
 
-uint32 sub_800CA0A4(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800CA0A4(uint32 actor_address, uint32 controller, uint32 output_address);
 
 uint32 sub_800CA1AC(uint32 argument, uint32 context);
 
-uint32 sub_800D66A8(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D66A8(uint32 actor_address, uint32 controller, uint32 output_address);
 
 uint32 sub_800D67B0(uint32 argument, uint32 context);
 
-uint32 sub_800DAA80(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800DAA80(uint32 actor_address, uint32 controller, uint32 output_address);
 
 uint32 sub_800DAB88(uint32 argument, uint32 context);
 
@@ -711,7 +711,7 @@ uint32 sub_800DD9B4(uint32 actor_address, uint32 incoming_result);
 
 uint32 sub_8001AF5C(uint32 position_address, uint32 light_address);
 
-uint32 sub_8001C6F0(uint32 position_address, uint32 rotation_address);
+uint32 sub_8001C6F0(XportMemoryRef position, XportMemoryRef rotation);
 
 uint32 sub_80036B50(uint32 objects_address);
 
@@ -729,17 +729,17 @@ uint32 sub_800E3654(uint32 argument, uint32 context);
 
 uint32 sub_80072340(uint32 context_address, uint32 segment_address);
 
-uint32 sub_8007254C(uint32 context_address, uint32 floor_address);
+uint32 sub_8007254C(uint32 context_address, uint32 floor_address, uint32 incoming_result);
 
 uint32 sub_800E0E00(uint32 object_address);
 
 uint32 sub_800E28F8(uint32 actor_address);
 
-uint32 sub_800E2AA0(uint32 actor_address);
+uint32 sub_800E2AA0(uint32 actor_address, uint32 incoming_result);
 
 uint32 sub_8002ECBC(uint32 target_address, uint32 incoming_result);
 
-uint32 sub_800E325C(uint32 actor_address);
+uint32 sub_800E325C(uint32 actor_address, uint32 incoming_result);
 
 uint32 sub_800722D4(uint32 context_address, uint32 segment_address, uint32 flags);
 
@@ -769,7 +769,7 @@ uint32 sub_800D1964(uint32 resource, uint32 model_context, uint32 flags);
 
 uint32 sub_800D2730(uint32 resource, uint32 model_context);
 
-uint32 sub_800D1A00(uint32 resource, uint32 model_context);
+uint32 create_model_type_57(uint32 resource, uint32 model_context);
 
 uint32 sub_800CDAA0(uint32 vector_address, sint32 effect);
 
@@ -819,7 +819,7 @@ uint32 sub_800D3314(uint32 request_next);
 
 uint32 sub_800CC6AC(uint32 actor_address);
 
-uint32 sub_800CC77C(uint32 actor_address, uint32 argument, uint32 context);
+uint32 initialize_actor_route_options(uint32 actor_address, uint32 argument, uint32 context);
 
 uint32 sub_800CCB24(uint32 argument, uint32 context);
 
@@ -913,7 +913,7 @@ uint64 sub_800E20BC(uint32 actor_address);
 
 uint32 sub_800DB0AC(uint32 actor_address, uint32 texture_hash, uint32 packet_address, uint32 x, uint32 y);
 
-uint32 sub_800DB1D4(uint32 actor_address);
+uint32 scroll_background_packets(uint32 actor_address);
 
 uint32 sub_800DB2D0(uint32 actor_address);
 
@@ -978,5 +978,1335 @@ uint32 sub_800D7864(uint32 position_address, uint32 parameter, uint32 mode);
 uint32 sub_800E4234(uint32 actor_address, uint32 matrix_address, uint32 direction_address, uint32 parameter);
 
 uint32 sub_800E43E0(uint32 matrix_address, uint32 direction_address, uint32 parameter);
+
+uint32 sub_800D569C(uint32 packet_address, uint32 texture_address, uint32 count, uint32 incoming_result);
+
+uint32 sub_800D5DC8(uint32 packet_address, uint32 texture_address, uint32 count, uint32 incoming_result);
+
+uint32 sub_800D5E98(uint32 actor_address);
+
+
+
+uint32 sub_800E0504(uint32 actor_address);
+
+uint32 sub_800D536C(uint32 actor_address);
+
+uint32 sub_800D5838(uint32 actor_address, uint32 spawn);
+
+uint32 sub_800D5B70(uint32 actor_address);
+
+uint32 sub_800D5F60(uint32 actor_address, uint32 spawn);
+
+uint32 sub_800DF944(uint32 actor_address);
+
+uint32 sub_800DFE10(uint32 actor_address, uint32 spawn);
+
+uint32 sub_800E05CC(uint32 actor_address, uint32 spawn);
+uint32 sub_800E01A4(uint32 actor_address);
+uint32 sub_800E4EF8(uint32 primitive_address, uint32 texture_address);
+
+uint32 sub_800D55C4(uint32 matrix_address, uint32 vector_address, uint32 flags, uint32 duration);
+uint32 sub_800DFB9C(uint32 matrix_address, uint32 vector_address, uint32 flags, uint32 duration);
+
+uint32 sub_800E02B4(uint32 actor_address, uint32 matrix_address, uint32 duration);
+uint32 sub_800E0340(uint32 matrix_address, uint32 position_address, uint32 direction_address, uint32 duration);
+
+uint32 sub_800D5450(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800D941C(uint32 actor_address, uint32 incoming_result);
+uint32 sub_800C98BC(uint32 actor_address, uint32 incoming_result);
+uint32 sub_800D7198(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800D3FF8(void);
+uint32 sub_800D35A0(uint32 primitive_address, uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800D5620(uint32 object_address, uint32 incoming_result);
+
+uint32 sub_800D35CC(uint32 destination_address, uint32 first, uint32 second, uint32 third, uint32 incoming_result);
+
+uint32 sub_800CE6C8(XportMemoryRef first, XportMemoryRef second);
+
+uint32 sub_800C5FE0(uint32 destination_address, sint32 width, sint32 height, sint32 columns, sint32 rows);
+
+uint32 sub_800D6430(uint32 packet_address, uint32 texture_address, uint32 brightness);
+
+uint32 sub_800D4C88(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800E24B4(uint32 actor_address);
+
+uint32 sub_8005ED5C(uint32 object_address, uint32 first_zone, uint32 second_zone);
+uint32 sub_800D1F80(uint32 object_address, XportMemoryRef first_position, XportMemoryRef second_position);
+
+uint32 sub_800D4860(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800D311C(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800D994C(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800D47C4(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800C8294(uint32 actor_address);
+
+uint32 sub_800D15C0(uint32 packet_address, sint32 count);
+
+uint32 sub_800D1608(uint32 packet_address, sint32 count, sint32 brightness, uint32 incoming_result);
+
+uint32 sub_800D13E4(uint32 positions_address, uint32 lines_address, XportMemoryRef matrix, sint32 count, uint32 incoming_result);
+
+uint32 sub_800E2224(uint32 velocities_address, uint32 lines_address, sint32 count, uint32 incoming_result);
+
+uint32 sub_800D1388(uint32 destination_address);
+
+sint32 sub_800D1C94(sint32 first, sint32 second);
+
+uint32 sub_800D27D0(uint32 parameter_address);
+
+sint32 sub_800D5BDC(sint32 first, sint32 second, sint32 third);
+
+sint32 sub_800D5C04(sint32 first, sint32 second, sint32 third);
+
+uint32 sub_800D5C2C(XportMemoryRef first, XportMemoryRef second);
+
+uint32 sub_800C6468(uint32 object_address, uint32 records_address, uint32 incoming_result);
+
+uint32 sub_800C68C8(uint32 actor_address);
+
+uint32 sub_800C74C0(uint32 actor_address);
+
+sint32 sub_800C74DC(uint32 vector_address);
+
+sint32 sub_800CBCD0(uint32 actor_address);
+
+uint32 sub_800DE4A8(uint32 object_address, uint32 records_address, uint32 incoming_result);
+
+uint32 sub_800D4480(uint32 packets_address, uint32 color);
+
+uint32 sub_800D44C0(uint32 actor_address);
+
+uint32 sub_800CE730(uint32 first_address, uint32 second_address, sint32 limit);
+
+uint32 sub_800E0408(uint32 procedure, uint32 value, uint32 incoming_result);
+
+uint32 sub_800CE63C(uint32 actor_address, sint32 limit);
+
+uint32 sub_800CDAB8(uint32 actor_address);
+
+uint32 sub_800E16FC(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800CD6D4(uint32 actor_address);
+
+uint32 sub_800CF168(uint32 actor_address);
+
+uint32 sub_800D436C(uint32 first_address, uint32 second_address, uint32 segments_address);
+
+uint32 sub_800D6A78(uint32 actor_address, uint32 color);
+
+uint32 sub_800CEDC4(uint32 actor_address, uint32 color);
+
+uint32 sub_800D5090(uint32 actor_address, uint32 color);
+
+uint32 sub_800D6B18(uint32 first_address, uint32 second_address, uint32 color);
+
+uint32 sub_800CEE64(uint32 first_address, uint32 second_address, uint32 color);
+
+uint32 sub_800D5130(uint32 first_address, uint32 second_address, uint32 color);
+
+uint32 sub_800D3134(uint32 packet_address, uint32 texture_address);
+
+uint32 sub_800D31E0(uint32 actor_address);
+
+uint32 sub_800D5820(uint32 actor_address);
+
+uint32 sub_800D09E4(uint32 actor_address);
+
+uint32 sub_800D3E38(uint32 actor_address);
+
+uint32 sub_800D3F08(uint32 actor_address);
+
+uint32 sub_800D401C(uint32 packets_address, uint32 position_address, uint32 unused_texture_name_address, uint32 y_offset);
+
+uint32 sub_800D3820(void);
+
+uint32 sub_800D1E38(void);
+
+uint32 sub_800D0DA4(void);
+
+uint32 sub_800CDB94(uint32 actor_address, uint32 mode);
+
+uint32 sub_800CC308(uint32 actor_address, uint32 mode);
+
+uint32 sub_800CD1EC(uint32 packets_address, uint32 mode);
+
+uint32 sub_800CD708(uint32 actor_address, uint32 mode);
+
+uint32 sub_800CEBD4(uint32 packets_address, uint32 mode);
+
+uint32 sub_800D1D70(uint32 vector_address, uint32 flags);
+
+uint32 sub_800D3758(uint32 vector_address, uint32 flags);
+
+uint32 sub_800CF0A0(uint32 actor_address);
+
+uint32 sub_800D0AFC(uint32 actor_address);
+
+uint32 sub_800CF114(uint32 actor_address);
+
+uint32 sub_800CE850(uint32 actor_address);
+
+uint32 sub_800CEF28(uint32 actor_address);
+
+uint32 sub_800CF258(uint32 actor_address);
+
+uint32 sub_800D0238(uint32 actor_address);
+
+uint32 sub_800D0910(uint32 actor_address);
+
+uint32 sub_800D0C40(uint32 actor_address);
+
+uint32 sub_800CEEDC(uint32 actor_address);
+
+uint32 sub_800D0F6C(uint32 actor_address);
+
+uint32 sub_800CF74C(uint32 actor_address);
+
+uint32 sub_800CF584(uint32 actor_address);
+
+uint32 sub_800CFA6C(uint32 actor_address, sint32 limit);
+
+uint32 sub_800D779C(uint32 actor_address, sint32 limit);
+
+uint32 update_actor_selected_index(uint32 actor_address);
+
+sint32 sub_800D3AD8(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D3F38(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D3CFC(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D6C8C(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D6264(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D6220(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D5D20(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D5EA4(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D5B90(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D44DC(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D4358(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D43F4(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D38C8(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D3CE4(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D4634(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D5580(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D46D8(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+sint32 sub_800D4800(uint32 object_address, sint32 previous_index, uint32 position_address);
+
+uint32 sub_800D09D0(uint32 actor_address);
+
+uint32 sub_800D0D28(uint32 actor_address);
+
+uint32 sub_800CF340(uint32 actor_address);
+
+sint32 sub_800CDF10(uint32 actor_address);
+
+sint32 sub_800CDF00(uint32 actor_address);
+
+sint32 sub_800CE370(uint32 actor_address);
+
+sint32 sub_800CE134(uint32 actor_address);
+
+sint32 sub_800D10C4(uint32 actor_address);
+
+sint32 sub_800D0460(uint32 actor_address);
+
+sint32 sub_800D069C(uint32 actor_address);
+
+sint32 sub_800D0454(uint32 actor_address);
+
+sint32 sub_800D0658(uint32 actor_address);
+
+sint32 sub_800D0158(uint32 actor_address);
+
+sint32 sub_800D02DC(uint32 actor_address);
+
+sint32 sub_800CFFC8(uint32 actor_address);
+
+
+
+sint32 sub_800CE914(uint32 actor_address);
+
+sint32 sub_800CE790(uint32 actor_address);
+
+sint32 sub_800CE82C(uint32 actor_address);
+
+sint32 sub_800CDD00(uint32 actor_address);
+
+sint32 sub_800CE11C(uint32 actor_address);
+
+sint32 sub_800CEA6C(uint32 actor_address);
+
+sint32 sub_800CF9B8(uint32 actor_address);
+
+sint32 sub_800CEB10(uint32 actor_address);
+
+sint32 sub_800CEC38(uint32 actor_address);
+
+uint32 sub_800CEC78(uint32 actor_address);
+
+uint32 sub_800CEDEC(uint32 actor_address);
+
+uint32 sub_800CE95C(uint32 actor_address);
+
+uint32 sub_800CF81C(uint32 actor_address);
+
+uint32 sub_800CDB7C(uint32 actor_address);
+
+uint32 sub_800D1370(uint32 actor_address);
+
+uint32 sub_800CF988(uint32 actor_address);
+
+uint32 sub_800CFB24(uint32 actor_address);
+
+uint32 sub_800CD6B8(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800CD760(uint32 actor_address);
+
+uint32 sub_800CDC98(uint32 actor_address);
+
+uint32 sub_800D1658(uint32 *output);
+
+uint32 sub_800D1664(uint32 *output);
+
+uint32 sub_800D1670(uint32 *output);
+
+uint32 sub_800D167C(uint32 *output);
+
+uint32 sub_800D16D8(uint32 *output);
+
+uint32 sub_800D3BCC(uint32 *output);
+
+uint32 sub_800D3C28(uint32 *output);
+
+sint32 sub_800D3B38(sint32 divisor);
+
+uint32 sub_800D8B0C(uint32 packet_address, sint32 intensity);
+
+uint32 sub_800D8D80(uint32 actor_address, uint32 descriptor, uint16 first_component, uint16 second_component, uint16 third_component);
+
+uint32 sub_800D992C(uint8 *point, uint32 first_delta, uint32 second_delta);
+
+sint32 sub_800D9220(uint32 actor_address);
+
+uint32 sub_800D8B28(uint32 packet_address, uint32 count, uint32 texture_address, uint32 incoming_result);
+
+uint32 sub_800D9160(uint32 actor_address);
+
+uint32 sub_800D8BC0(uint32 actor_address);
+
+uint32 sub_800D9858(uint32 actor_address);
+
+uint32 sub_800CDA38(uint32 destination_address, uint16 first_component, uint16 second_component, uint16 third_component, uint32 incoming_result);
+
+uint32 sub_800D9C34(uint32 destination_address, uint32 descriptor);
+
+uint32 sub_800D6C04(uint32 destination_address, uint32 descriptor);
+
+uint32 sub_800CC6E8(uint32 destination_address);
+
+uint32 sub_800CF150(uint32 destination_address, uint32 incoming_result);
+
+uint32 sub_800CF32C(uint32 destination_address);
+
+uint32 sub_800CCF1C(uint32 actor_address);
+
+uint32 sub_800CDCEC(uint32 actor_address);
+
+uint32 sub_800CE1F0(uint32 actor_address);
+
+uint32 sub_800CD890(uint32 actor_address);
+
+uint32 sub_800D44C8(uint32 actor_address);
+
+uint32 sub_800CD56C(uint32 actor_address);
+
+uint32 sub_800DB484(uint32 actor_address);
+
+uint32 sub_800DD4E0(uint32 first_address, uint32 second_address, uint32 count, uint8 shade, uint32 incoming_result);
+
+uint32 sub_800C9CEC(uint32 packed_color);
+
+uint32 sub_800C75B8(uint32 packet_address, uint32 texture_address, uint8 shade);
+
+uint32 sub_800DDF98(uint32 packet_address, uint32 count, uint8 shade, uint32 incoming_result);
+
+uint32 sub_800D87D0(uint32 actor_address);
+
+uint32 sub_800CD9D4(uint32 actor_address);
+
+uint32 sub_800D58EC(uint32 actor_address);
+
+uint32 sub_800D86D4(uint32 actor_address);
+
+uint32 sub_800D88BC(uint32 actor_address, uint32 argument, uint32 context);
+
+uint32 sub_800CDAC0(uint32 actor_address, uint32 argument, uint32 context);
+
+uint32 sub_800D59D8(uint32 actor_address, uint32 argument, uint32 context);
+
+uint32 sub_800CD4F4(uint32 actor_address);
+
+uint32 sub_800D540C(uint32 actor_address);
+
+uint32 sub_800D5C0C(uint32 argument, uint32 context);
+
+uint32 sub_800D8ACC(uint32 argument, uint32 context);
+
+uint32 sub_800D8468(uint32 actor_address);
+
+uint32 sub_800C729C(uint32 actor_address);
+
+uint32 sub_8001C788(uint32 vector_address, uint32 incoming_result);
+
+uint32 sub_800CF8B8(uint32 actor_address);
+
+uint32 sub_800D8F18(uint32 message_id, uint32 candidate_count, uint32 codes_address);
+
+uint32 sub_800CFA1C(uint32 actor_address);
+
+uint32 sub_800CFAAC(uint32 actor_address);
+
+uint32 sub_800CFB88(uint32 actor_address);
+
+uint32 sub_800E3B7C(uint32 resource, uint32 model_context);
+
+uint32 sub_800D2750(uint32 resource, uint32 model_context);
+
+uint32 sub_800D1A20(uint32 resource, uint32 model_context);
+
+uint32 sub_800D83A0(uint32 position_address);
+
+uint32 sub_800D95E0(uint32 position_address);
+
+uint32 sub_800CFEE0(uint32 position_address);
+
+uint32 sub_800CFF20(uint32 position_address);
+
+uint32 sub_800D4FAC(uint32 actor_address);
+uint32 sub_800D4F60(uint32 actor_address);
+uint32 sub_800D5024(uint32 packet_address, uint32 texture_address, uint32 actor_address);
+
+uint32 sub_80021B60(XportMemoryRef destination);
+
+uint32 sub_800D55D4(uint32 actor_address);
+
+uint32 sub_800D9CC8(uint32 actor_address);
+
+uint32 sub_800C7B28(uint32 actor_address);
+
+uint32 sub_800C9024(uint32 actor_address);
+
+uint32 sub_800D9DFC(uint32 actor_address);
+
+uint32 sub_800C8F04(uint32 actor_address);
+
+uint32 sub_800C7C5C(uint32 actor_address);
+
+uint32 sub_800D9EC0(uint32 actor_address);
+
+uint32 sub_800C7D20(uint32 actor_address);
+
+uint32 sub_80027864(uint32 argument, uint32 message_id, uint32 code);
+
+uint32 sub_800D9F18(uint32 actor_address);
+
+uint32 sub_800C9020(uint32 actor_address);
+
+uint32 sub_800C88C0(uint32 actor_address);
+
+uint32 sub_800C9274(uint32 actor_address);
+
+uint32 sub_800D9F60(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+uint32 sub_800C9068(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+uint32 sub_800C7DC0(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+uint32 sub_800C92BC(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+uint32 sub_80033518(uint32 object_address);
+
+sint32 sub_800DA3F4(void);
+
+sint32 sub_800C9C74(void);
+
+sint32 sub_800C9EC8(void);
+
+sint32 sub_800D601C(void);
+
+sint32 sub_800CB174(void);
+
+uint32 sub_800DA474(uint32 actor_address);
+
+uint32 sub_800C9F48(uint32 actor_address);
+
+uint32 sub_800D609C(uint32 actor_address);
+
+uint32 sub_800C9EB0(uint32 actor_address);
+
+uint32 initialize_actor_option_tables(uint32 actor_address);
+
+uint32 sub_800CA104(uint32 actor_address);
+
+uint32 sub_800D6258(uint32 actor_address);
+
+uint32 sub_800CA128(void);
+
+uint32 sub_800C8E80(void);
+
+uint32 sub_800CA37C(void);
+
+uint32 sub_800D64D0(void);
+
+uint32 sub_800CA114(uint32 pixel);
+
+uint32 sub_800E5ED0(void);
+
+uint32 sub_800D3AF4(void);
+
+uint32 sub_800E5FD0(void);
+
+uint32 sub_800D3BF4(void);
+
+uint32 sub_800C9EF4(uint32 actor_address);
+
+uint32 sub_800E6000(void);
+
+uint32 sub_800D3C24(void);
+
+uint32 sub_800C5C7C(uint32 actor_address);
+
+uint32 sub_800C8474(uint32 actor_address);
+
+uint32 sub_800C7878(uint32 actor_address);
+
+uint32 sub_800C83B8(uint32 actor_address);
+
+uint32 sub_800C858C(void);
+
+uint32 sub_800C6234(uint32 packet_address, uint32 count, uint32 texture_address, uint32 colors_address, uint32 incoming_result);
+
+uint32 sub_800C9AFC(uint32 packet_address, uint32 count, uint32 texture_address, uint32 colors_address, uint32 incoming_result);
+
+uint32 initialize_sound_table_actor(uint32 actor_address);
+
+uint32 sub_800DA8A8(void);
+
+uint32 sub_800E5A98(void);
+
+uint32 sub_800D36BC(void);
+
+uint32 link_strip_packets(uint32 actor_address);
+
+uint32 sub_800E5C78(uint32 actor_address, uint32 red, uint32 green, uint32 blue);
+
+uint32 initialize_strip_packets(uint32 actor_address, uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800E5D80(uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800D39A4(uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800E5E30(void);
+
+uint32 create_default_strip_actor(void);
+
+uint32 sub_800CDB04(uint32 actor_address);
+
+uint32 sub_800CE4C0(uint32 actor_address);
+
+uint32 sub_800CE4D4(uint32 actor_address);
+
+uint32 sub_800CBE60(uint32 actor_address);
+
+uint32 sub_800CBF00(uint32 actor_address);
+
+uint32 advance_actor_motion_state(uint32 actor_address);
+
+uint32 sub_800CB400(uint32 actor_address);
+
+uint32 sub_800CBEB0(uint32 actor_address);
+
+uint32 update_actor_action_state(uint32 actor_address);
+
+uint32 sub_800CDD24(uint32 actor_address);
+
+uint32 sub_800CDDC8(uint32 actor_address, sint32 distance_limit);
+
+uint32 sub_800CBB78(uint32 actor_address);
+
+uint32 sub_800CB890(uint32 actor_address);
+
+uint32 poll_actor_route_ready(uint32 actor_address);
+
+uint32 sub_800CBA50(uint32 actor_address);
+
+uint32 sub_800CB5A0(uint32 actor_address);
+
+uint32 sub_800CB824(uint32 actor_address);
+
+uint32 sub_800CE0A0(uint32 actor_address, uint32 procedure_index, uint32 incoming_result);
+
+uint32 sub_800CB760(uint32 actor_address, uint32 voice_command);
+
+uint32 sub_800CF62C(uint32 actor_address);
+uint32 sub_800D1014(uint32 actor_address);
+uint32 sub_800D12A0(uint32 actor_address);
+uint32 sub_800D1404(uint32 actor_address);
+
+uint32 sub_800D0FA0(uint32 argument, uint32 context);
+uint32 sub_800D4FA0(uint32 argument, uint32 context);
+uint32 sub_800D71C8(uint32 argument, uint32 context);
+
+uint32 sub_800D0DF0_s17a_s17ar(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D4E64(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D6E98(uint32 actor_address, uint32 argument, uint32 context);
+
+uint32 sub_800CEE1C_vr01(uint32 actor_address);
+uint32 sub_800CEEB4(uint32 actor_address);
+uint32 sub_800CF39C(uint32 actor_address);
+uint32 sub_800CF474(uint32 actor_address);
+uint32 sub_800D0804_s02c(uint32 actor_address);
+uint32 sub_800D089C_s02c(uint32 actor_address);
+uint32 sub_800D0A88_s02c(uint32 actor_address);
+uint32 sub_800D0CD0_s02c(uint32 actor_address);
+uint32 sub_800D0D84(uint32 actor_address);
+uint32 sub_800D0E5C(uint32 actor_address);
+uint32 sub_800D1204_s02c(uint32 actor_address);
+uint32 sub_800D1494_s02c(uint32 actor_address);
+uint32 sub_800D150C_s02c(uint32 actor_address);
+uint32 sub_800D1570_s02c(uint32 actor_address);
+uint32 sub_800D5A04(uint32 packets_address, uint32 position_address, uint32 unused_texture_name_address, uint32 y_offset);
+
+sint32 sub_800D68B0(uint32 actor_address, uint32 context);
+sint32 sub_800DBC30(uint32 actor_address, uint32 context);
+uint32 sub_800C8DD0_s04b(uint32 actor_address);
+uint32 sub_800C8FC8(uint32 actor_address);
+uint32 sub_800C9158_s17a(uint32 actor_address);
+uint32 sub_800C921C(uint32 actor_address);
+uint32 sub_800D0AB4(uint32 actor_address);
+uint32 sub_800D0BC8(uint32 packets_address, uint32 position_address, uint32 unused_texture_name_address, uint32 y_offset);
+uint32 sub_800D58F0(uint32 actor_address);
+uint32 sub_800D6C2C(uint32 unused_argument, uint32 script_address);
+uint32 sub_800DBCEC_vr01(uint32 unused_argument, uint32 script_address);
+uint32 sub_800DC054(uint32 unused_argument, uint32 script_address);
+
+sint32 sub_800C89CC_s10a(void);
+uint32 sub_800C8A4C(uint32 actor_address);
+uint32 sub_800C9CF4_s04b(uint32 actor_address);
+uint32 sub_800E05C8_vr01(void);
+uint32 sub_800E0BC0(uint32 record_address);
+uint32 sub_800E1EE4(uint32 actor_address);
+uint32 sub_800E2154_vr01(uint32 actor_address);
+uint32 sub_800E25D4(uint32 actor_address, uint32 script_address);
+uint32 sub_800E2748(uint32 owner_address, uint32 script_address);
+
+sint32 sub_800D2150_vr01(sint32 divisor);
+uint32 sub_800D1C08(void);
+uint32 sub_800D1DCC(void);
+uint32 sub_800D1E98(void);
+uint32 sub_800D2190(uint32 *output);
+uint32 sub_800D21E4(uint32 *output);
+uint32 sub_800D2240(uint32 *output);
+uint32 sub_800D35F0(void);
+uint32 sub_800D37B4(void);
+uint32 sub_800D3880(void);
+uint32 sub_800D3B78(uint32 *output);
+void sub_800D1BE8(uint32 value);
+void sub_800D35D0_s02c(uint32 value);
+
+uint32 sub_800CDCF4_s04b(uint32 argument, uint32 context);
+uint32 sub_800D1C6C(void);
+uint32 sub_800D3654(void);
+uint32 sub_800D5C94(uint32 actor_address, uint32 position_address, uint32 direction_address, uint32 parameter);
+uint32 sub_800D5D24(uint32 position_address, uint32 direction_address, uint32 parameter);
+uint32 sub_800D9B90(uint32 actor_address);
+
+uint32 sub_800C6D74(uint32 actor_address);
+uint32 sub_800C6F94(uint32 actor_address);
+uint32 sub_800C8600_s02c(uint32 actor_address);
+uint32 sub_800C8820_s02c(uint32 actor_address);
+uint32 sub_800CC6AC_s10a(uint32 actor_address);
+uint32 sub_800CC724_s10a(uint32 actor_address);
+void sub_800DAA24(uint32 actor_address);
+void sub_800DAA84(uint32 actor_address);
+void sub_800DAAA4(uint32 actor_address);
+void sub_800DDC88(uint32 actor_address);
+void sub_800DEC44(uint32 actor_address);
+void sub_800DFFD8(uint32 actor_address);
+void sub_800E0060_s10a(uint32 actor_address);
+void sub_800E0080_s10a(uint32 actor_address);
+void sub_800E0334(uint32 actor_address);
+void sub_800E08E8(uint32 actor_address);
+
+uint32 sub_800D0AB4_s10a(uint32 actor_address);
+uint32 sub_800D1B90(uint32 value);
+uint32 sub_800D3578(uint32 value);
+uint32 sub_800D58F0_s02c(uint32 actor_address);
+uint32 sub_800D5C94_s17a(uint32 actor_address, uint32 matrix_address, uint32 flags, uint32 duration);
+
+uint32 sub_800D471C(void);
+uint32 sub_800D6104(void);
+uint32 sub_800DA948(uint32 actor_address, uint32 control_address, uint32 parent_address);
+uint32 sub_800DD734_s04b(uint32 control_address, uint32 parent_address);
+
+uint32 sub_800C6E30(uint32 actor_address);
+uint32 sub_800CB390(uint32 actor_address);
+uint32 sub_800D31D4(uint32 actor_address);
+uint32 sub_800D5300(uint32 actor_address);
+uint32 sub_800D7700(void);
+uint32 sub_800D8C74(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800DA094(uint32 value, uint32 lower, uint32 upper);
+uint32 sub_800DA40C(uint32 actor_address);
+uint32 sub_800DC4E4(uint32 packets_address, uint32 intensity, uint32 index);
+void sub_800CE1AC(uint32 actor_address, uint32 value);
+void sub_800D1B78(uint32 index, uint32 value);
+void sub_800D3560(uint32 index, uint32 value);
+void sub_800D6D24(uint32 record_address, uint32 value);
+
+uint32 actor_low_five_bits(uint32 actor_address);
+uint32 advance_actor_flagged_counter_variant(uint32 actor_address);
+uint32 sub_800C6C08(void);
+uint32 sub_800CA66C(uint32 actor_address);
+uint32 sub_800CD068(uint32 actor_address);
+uint32 sub_800CD64C(uint32 actor_address);
+uint32 sub_800CDF70(uint32 actor_address);
+uint32 sub_800CE1A0(uint32 actor_address);
+uint32 sub_800CF378(uint32 actor_address);
+uint32 sub_800D3178(uint32 actor_address);
+uint32 sub_800D32E8(uint32 actor_address);
+
+uint32 parse_gcl_byte_array(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C77E8(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C7844(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C90B0(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C90D0(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C910C(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C9E40(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C9E9C(uint32 unused_argument, uint32 output_address);
+uint32 sub_800CC7E8(uint32 unused_argument, uint32 output_address);
+uint32 sub_800D0F0C(uint32 unused_argument, uint32 output_address);
+uint32 sub_800D5048(uint32 unused_argument, uint32 output_address);
+
+uint32 sub_800C78A0(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C9168(uint32 unused_argument, uint32 output_address);
+uint32 sub_800C9EF8(uint32 unused_argument, uint32 output_address);
+uint32 sub_800CC844(uint32 unused_argument, uint32 output_address);
+
+uint32 sub_800C7744(uint32 actor_address);
+
+uint32 create_initialized_actor_800C72C8(void);
+uint32 create_initialized_actor_800C77E8(void);
+uint32 create_initialized_actor_800C95D4(void);
+uint32 create_initialized_actor_800CD81C(uint32 actor_address, uint32 record_address);
+uint32 create_initialized_actor_800CEE4C(void);
+uint32 create_initialized_actor_800D2DE4(uint32 actor_address, uint32 record_address);
+uint32 create_initialized_actor_800D44C8(void);
+uint32 create_initialized_actor_800D55F4(uint32 first_argument, uint32 second_argument);
+uint32 create_initialized_actor_800D5D4C(void);
+uint32 create_initialized_actor_800D5ED8(uint32 argument);
+uint32 create_initialized_actor_800D67E8(void);
+uint32 create_initialized_actor_800E509C(uint32 first_argument, uint32 second_argument);
+uint32 initialize_created_actor_800C7A48(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 initialize_created_actor_800C92D4(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 initialize_created_actor_800D373C(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 initialize_created_actor_800D4E20(uint32 actor_address);
+uint32 initialize_created_actor_800D5CC8(uint32 actor_address);
+uint32 initialize_created_actor_800D65EC(uint32 actor_address);
+uint32 sub_800C7244(uint32 actor_address);
+uint32 sub_800C7764(uint32 actor_address);
+uint32 sub_800C79DC(uint32 actor_address);
+uint32 sub_800C7A60(void);
+uint32 sub_800C7F08(uint32 first_argument, uint32 second_argument);
+uint32 sub_800C85C0(uint32 actor_address);
+uint32 sub_800C85CC(uint32 actor_address);
+uint32 sub_800C8644(void);
+uint32 sub_800C8650(void);
+uint32 sub_800C9550(uint32 actor_address);
+uint32 sub_800C9794(uint32 first_argument, uint32 second_argument);
+uint32 sub_800C9CD4(uint32 actor_address);
+uint32 sub_800C9D58(void);
+uint32 sub_800CA27C(uint32 actor_address);
+uint32 sub_800CA300(void);
+uint32 sub_800CC97C(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800CCD88(uint32 first_argument, uint32 second_argument);
+uint32 sub_800CEDC8(uint32 actor_address);
+uint32 sub_800CF204(uint32 actor_address, uint32 record_address);
+uint32 sub_800D097C(uint32 actor_address, uint32 argument);
+uint32 sub_800D0B34(uint32 argument);
+uint32 sub_800D1480(uint32 actor_address, uint32 argument);
+uint32 sub_800D1638(uint32 argument);
+uint32 sub_800D1888(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800D1B3C(uint32 first_argument, uint32 second_argument);
+uint32 sub_800D1E34(uint32 actor_address);
+uint32 sub_800D1EB8(void);
+uint32 sub_800D2880(uint32 actor_address);
+uint32 sub_800D2904(void);
+uint32 sub_800D3C0C(uint32 first_argument, uint32 second_argument);
+uint32 sub_800D4010(uint32 actor_address);
+uint32 sub_800D4094(void);
+uint32 sub_800D4210(uint32 actor_address);
+uint32 sub_800D4220(uint32 actor_address);
+uint32 sub_800D4294(void);
+uint32 sub_800D42A4(void);
+uint32 sub_800D442C(uint32 actor_address);
+uint32 sub_800D4444(uint32 actor_address);
+uint32 sub_800D44B0(void);
+uint32 sub_800D4680(uint32 actor_address);
+uint32 sub_800D4704(void);
+uint32 sub_800D47CC(uint32 actor_address, uint32 record_address);
+uint32 sub_800D4A88(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800D4AA0(uint32 actor_address);
+uint32 sub_800D4B24(void);
+uint32 sub_800D4B3C(uint32 actor_address);
+uint32 sub_800D4BC0(void);
+uint32 sub_800D4C24(uint32 actor_address);
+uint32 sub_800D4CA8(void);
+uint32 sub_800D4D08(uint32 first_argument, uint32 second_argument);
+uint32 sub_800D4D7C(uint32 actor_address);
+uint32 sub_800D4D8C(uint32 actor_address);
+uint32 sub_800D4E00(void);
+uint32 sub_800D4E10(void);
+uint32 sub_800D4EA4(void);
+uint32 sub_800D4F48(uint32 actor_address);
+uint32 sub_800D4FCC(void);
+uint32 sub_800D5124(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800D5480(uint32 actor_address);
+uint32 sub_800D5504(void);
+uint32 sub_800D5E3C(uint32 actor_address, uint32 argument);
+uint32 sub_800D5FF4(uint32 actor_address);
+uint32 sub_800D6078(void);
+uint32 sub_800D62D8(uint32 actor_address);
+uint32 sub_800D635C(void);
+uint32 sub_800D6468(uint32 actor_address);
+uint32 sub_800D64EC(void);
+uint32 sub_800D6670(void);
+uint32 sub_800D6764(uint32 actor_address);
+uint32 sub_800D6770(uint32 actor_address);
+uint32 sub_800D67F4(void);
+uint32 sub_800D6968(uint32 actor_address);
+uint32 sub_800D69AC(uint32 actor_address);
+uint32 sub_800D69EC(void);
+uint32 sub_800D6A30(void);
+uint32 sub_800D73D4(uint32 actor_address);
+uint32 sub_800D7458(void);
+uint32 sub_800D9C44(uint32 argument);
+uint32 sub_800DC564(uint32 actor_address, uint32 argument);
+uint32 sub_800DC71C(uint32 argument);
+uint32 sub_800DEC2C(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800DED2C(uint32 first_argument, uint32 second_argument);
+uint32 sub_800DF708(uint32 actor_address, uint32 argument);
+uint32 sub_800DF8C0(uint32 argument);
+uint32 sub_800DFD50(uint32 actor_address, uint32 unused_first, uint32 unused_second);
+uint32 sub_800DFE18(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E0914(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800E0A14(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E19B0(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800E19C4(uint32 actor_address, uint32 argument);
+uint32 sub_800E1B00(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E1B7C(uint32 argument);
+uint32 sub_800E1E88(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E2B0C(uint32 actor_address, uint32 unused_first, uint32 unused_second);
+uint32 sub_800E2BD4(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E4D70(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800E4E40(uint32 first_argument, uint32 second_argument);
+uint32 sub_800E5038(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800E6100(uint32 actor_address, uint32 argument);
+uint32 sub_800E61DC(uint32 argument);
+
+uint32 sub_800C6E28(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+uint32 sub_800CA348(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+uint32 sub_800D41C8(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+uint32 sub_800D5BB0(uint32 packet_address, uint32 texture_address, uint32 blend_mode, uint32 red, uint32 green, uint32 blue);
+
+uint32 insert_actor_callback_slot_800CC744(uint32 actor_address, uint32 selector);
+uint32 sub_800C9F40(uint32 actor_address);
+uint32 sub_800CAF40(uint32 flags);
+uint32 sub_800CC790(uint32 actor_address, uint32 callback);
+uint32 sub_800CDE88(uint32 actor_address, uint32 selector);
+uint32 sub_800CDED4(uint32 actor_address, uint32 callback);
+uint32 sub_800CDFD0(uint32 actor_address, uint32 selector);
+uint32 sub_800CE01C(uint32 actor_address, uint32 callback);
+uint32 sub_800CE780(uint32 actor_address);
+uint32 sub_800CE810(uint32 actor_address);
+uint32 sub_800CF458(uint32 actor_address);
+uint32 sub_800CFD44(uint32 actor_address);
+uint32 sub_800CFDD8(uint32 actor_address);
+uint32 sub_800CFE48(uint32 actor_address);
+uint32 sub_800D0168(uint32 actor_address);
+uint32 sub_800D01F8(uint32 actor_address);
+uint32 sub_800D172C(uint32 actor_address);
+uint32 sub_800D17C0(uint32 actor_address);
+uint32 sub_800D1830(uint32 actor_address);
+uint32 sub_800D6544(uint32 actor_address);
+uint32 sub_800DA91C(uint32 actor_address);
+
+uint32 find_code_region_800D6284(uint32 container_address, uint32 point_address, uint32 identifier);
+uint32 find_dual_code_region_800C75E0(uint32 container_address, uint32 point_address);
+uint32 find_dual_code_region_800D4980(uint32 container_address, uint32 point_address);
+uint32 sub_800C74FC(uint32 container_address, uint32 point_address, uint32 identifier);
+uint32 sub_800D489C(uint32 container_address, uint32 point_address, uint32 identifier);
+uint32 sub_800D6368(uint32 container_address, uint32 point_address);
+
+uint32 copy_actor_player_positions_800D3ACC(uint32 actor_address);
+uint32 sub_800CBBB4(uint32 actor_address);
+uint32 sub_800CC850(uint32 actor_address);
+uint32 sub_800CCD58(uint32 actor_address);
+uint32 sub_800CE0DC(uint32 actor_address);
+uint32 sub_800CE5E4(uint32 actor_address);
+uint32 sub_800D342C(void);
+uint32 sub_800D3674(void);
+uint32 sub_800D4E14(void);
+uint32 sub_800D505C(void);
+
+uint32 actor_contains_unsigned_identifier_800CA790(uint32 actor_address, uint32 identifier);
+uint32 sub_800C900C(uint32 actor_address);
+uint32 sub_800CABA4(uint32 actor_address);
+uint32 sub_800D5CFC(uint32 actor_address);
+uint32 sub_800DD314(uint32 owner_address, uint32 selector_address, uint32 identifier_address);
+uint32 sub_800DF658(uint32 packet_address, uint32 frame);
+
+uint32 sub_80076DC8(uint32 packet_address, uint32 texture_address, uint32 red, uint32 green, uint32 blue);
+uint32 sub_800C6270(uint32 actor_address);
+uint32 sub_800E33D4(uint32 actor_address, uint32 cycle_address);
+uint32 sub_800E3450(uint32 actor_address);
+
+uint32 sub_800C64A4(void);
+uint32 sub_800CB1A8(uint32 first_packet, uint32 second_packet, uint32 count, uint32 texture_address, uint32 mode);
+uint32 sub_800CB65C(uint32 first_packet, uint32 second_packet, uint32 count, uint32 texture_address, uint32 mode);
+uint32 sub_800D870C(uint32 actor_address, uint32 source_address, uint32 first_value, uint32 second_value, uint32 third_value);
+uint32 sub_800DD6C0(uint32 actor_address, uint32 rectangle_address);
+uint32 sub_800E10F0(uint32 first_packet, uint32 second_packet, uint32 count, uint32 texture_address, uint32 mode);
+
+uint32 copy_active_object_state_800D5ABC(uint32 actor_address);
+uint32 interpolate_packed_pair_800D72CC(uint32 actor_address, uint32 index, uint32 first_packed, uint32 second_packed);
+uint32 sub_800CAB78(uint32 packet_address, uint32 count, uint32 texture_address, uint32 color);
+uint32 sub_800DACF8(uint32 packet_address);
+uint32 sub_800DC578(uint32 output_address, uint32 first_address, uint32 second_address, uint32 weight);
+uint32 sub_800DE1B0(uint32 rectangle_address);
+uint32 test_wrapped_screen_coordinates_800DCEC4(uint32 coordinate_address);
+uint32 write_two_decimal_digits_800DA138(sint32 value, uint32 output_address);
+
+uint32 append_screen_fade_packets_800E17E8(uint32 actor_address, uint32 ordering_table, uint32 color);
+uint32 initialize_actor_vector_state_800D0A28(uint32 actor_address, uint32 first_value, uint32 second_value, uint32 third_value, uint32 position_address, uint32 rotation_address, uint32 velocity_address, uint32 red, uint32 green, uint32 blue);
+uint32 round_coordinate_pair_to_grid_800DAAAC(uint32 coordinate_address);
+uint32 sub_800D0D4C(void);
+uint32 sub_800DCE1C(uint32 actor_address);
+uint32 sub_800DD620(uint32 bounds_address, uint32 point_address);
+
+uint32 sub_8001543C(uint32 actor_address);
+uint32 sub_80036ED8(uint32 object_address, sint32 action, uint32 flags, uint32 mode, uint32 blend);
+uint32 sub_800CA9D0(uint32 actor_address, uint32 frame);
+uint32 sub_800CA9E0(uint32 actor_address, uint32 frame);
+uint32 sub_800CAA90(uint32 actor_address, uint32 frame);
+uint32 sub_800CABFC(uint32 actor_address, uint32 frame);
+uint32 sub_800CAC0C(uint32 actor_address, uint32 frame);
+uint32 sub_800CAD98(uint32 actor_address, uint32 frame);
+uint32 sub_800CADA8(uint32 actor_address, uint32 frame);
+uint32 sub_800CB3AC(uint32 actor_address, uint32 frame);
+uint32 sub_800CB54C(uint32 actor_address, uint32 frame);
+uint32 sub_800CB5FC(uint32 actor_address, uint32 frame);
+uint32 sub_800CB6C4(uint32 actor_address, uint32 frame);
+uint32 sub_800CB778(uint32 actor_address, uint32 frame);
+uint32 sub_800CB914(uint32 actor_address, uint32 frame);
+uint32 sub_800CCDC8(uint32 actor_address, uint32 frame);
+uint32 sub_800CCE78(uint32 actor_address, uint32 frame);
+uint32 sub_800CCFF4(uint32 actor_address, uint32 frame);
+uint32 sub_800CD190(uint32 actor_address, uint32 frame);
+uint32 update_actor_delayed_action_800CAA80(uint32 actor_address, uint32 frame);
+uint32 update_actor_delayed_action_800CB2FC(uint32 actor_address, uint32 frame);
+uint32 update_actor_sound_action_800CB528(uint32 actor_address, uint32 frame);
+
+uint32 sub_800D412C(uint32 actor_address);
+uint32 sub_800E513C(uint32 actor_address);
+uint32 sub_800E51DC(uint32 actor_address);
+
+uint32 create_initialized_actor_800C8038(uint32 first_argument, uint32 second_argument);
+uint32 initialize_created_actor_800C81D0(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C66A4(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C68E4(uint32 first_argument, uint32 second_argument);
+uint32 sub_800C7DF8(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C8410(uint32 first_argument, uint32 second_argument);
+uint32 sub_800C85B8(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C87F8(uint32 first_argument, uint32 second_argument);
+
+uint32 create_initialized_actor_800C6B84(uint32 first_argument, uint32 second_argument);
+uint32 create_initialized_actor_800C6CC8(uint32 first_argument, uint32 second_argument);
+uint32 sub_800C6B18(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800C6C5C(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+
+uint32 find_tagged_actor_record_800C8114(uint32 actor_address, uint32 identifier);
+uint32 sub_800C6200(uint32 actor_address, uint32 identifier);
+uint32 sub_800C7954(uint32 actor_address, uint32 identifier);
+uint32 sub_800C7D2C(uint32 actor_address, uint32 identifier);
+
+uint32 select_actor_tagged_record_800C7DB0(uint32 actor_address, uint32 identifier);
+uint32 sub_800C6284(uint32 actor_address, uint32 identifier);
+uint32 sub_800C79D8(uint32 actor_address, uint32 identifier);
+uint32 sub_800C8198(uint32 actor_address, uint32 identifier);
+
+uint32 actor_record_step_800C6390(uint32 actor_address);
+uint32 sub_800C62C0(uint32 actor_address);
+uint32 sub_800C7A14(uint32 actor_address);
+uint32 sub_800C7AE4(uint32 actor_address);
+uint32 sub_800C7C78(uint32 actor_address);
+uint32 sub_800C7DEC(uint32 actor_address);
+uint32 sub_800C7EBC(uint32 actor_address);
+uint32 sub_800C8050(uint32 actor_address);
+uint32 sub_800C81D4(uint32 actor_address);
+uint32 sub_800C82A4(uint32 actor_address);
+uint32 update_actor_record_800C6524(uint32 actor_address);
+uint32 update_actor_record_800C8438(uint32 actor_address);
+
+uint32 load_actor_signed_selected_coordinates_800CC744(uint32 actor_address);
+uint32 lookup_grouped_halfword_value_800D0E28(uint32 group, uint32 identifier);
+uint32 sub_800CA260(uint32 actor_address);
+uint32 sub_800CDAB0(uint32 actor_address);
+uint32 sub_800CEF54(uint32 actor_address);
+uint32 sub_800CF020(uint32 actor_address);
+uint32 sub_800D15CC(void);
+uint32 sub_800D45E8(uint32 index, uint32 output_address);
+uint32 sub_800D846C(uint32 bounds_address, uint32 point_address);
+uint32 sub_800E38EC(uint32 actor_address);
+
+uint32 sub_800CE5EC(uint32 actor_address, uint32 first_value, uint32 second_value, uint32 third_value, uint32 first_source, uint32 second_source);
+uint32 sub_800D2B28(uint32 indices_address, uint32 output_address, uint32 count);
+uint32 sub_800D4C04(void);
+uint32 sub_800D5BFC(uint32 actor_address);
+uint32 sub_800D6E50(uint32 actor_address);
+uint32 sub_800DAB8C(uint32 actor_address);
+uint32 sub_800DABE8(uint32 actor_address);
+uint32 sub_800DECAC(uint32 identifier);
+
+uint32 sub_800189C0(uint32 primitive_address);
+uint32 sub_8001C50C(uint32 mode, uint32 count, uint32 channel, uint32 vertices_address, uint32 parameter_address);
+uint32 sub_8001E310(uint32 texture_code);
+uint32 sub_800C770C(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800D4AAC(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800D6494(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+
+uint32 actor_record_message_step_800C7EBC(uint32 actor_address, uint32 identifier);
+uint32 sub_800C76FC(uint32 actor_address, uint32 identifier);
+uint32 sub_800C7AD4(uint32 actor_address, uint32 identifier);
+
+uint32 sub_800C7180(uint32 pose_address, uint32 selector, sint32 identifier, sint32 index, uint32 resource_address);
+uint32 sub_800C77D4(uint32 actor_address);
+uint32 sub_800C7864(void);
+uint32 sub_800C78FC(uint32 actor_address);
+uint32 sub_800D4520(uint32 pose_address, uint32 selector, sint32 identifier, sint32 index, uint32 resource_address);
+uint32 sub_800D4B74(uint32 actor_address);
+uint32 sub_800D4C9C_shared(uint32 actor_address);
+uint32 sub_800D5F08(uint32 pose_address, uint32 selector, sint32 identifier, sint32 index, uint32 resource_address);
+uint32 sub_800D655C(uint32 actor_address);
+uint32 sub_800D65EC_shared(void);
+uint32 sub_800D6684(uint32 actor_address);
+
+
+uint32 sub_80017664(uint32 first_angle, uint32 second_angle);
+uint32 sub_80017684(uint32 first_angle, uint32 second_angle);
+uint32 sub_800C8708(sint32 first_angle, sint32 second_angle);
+uint32 sub_800C9F94(sint32 first_angle, sint32 second_angle);
+uint32 sub_800CCE14(sint32 first_angle, sint32 second_angle);
+uint32 sub_800CE024(uint32 actor_address);
+uint32 update_timed_actor_angle_800CE0B0(uint32 actor_address);
+
+uint32 actor_record_message_step_800D42C8(uint32 actor_address, uint32 pose_address, uint32 selector, uint32 identifier);
+uint32 sub_800C6F28(uint32 actor_address, uint32 pose_address, uint32 selector, uint32 identifier);
+uint32 sub_800D5CB0(uint32 actor_address, uint32 pose_address, uint32 selector, uint32 identifier);
+
+uint32 sub_800D4138(uint32 actor_address);
+uint32 update_footprint_fade_800C6D98(uint32 actor_address);
+uint32 update_footprint_fade_800D5B20(uint32 actor_address);
+
+uint32 initialize_actor_control_800C86BC(uint32 actor_address);
+uint32 sub_8002ED58(uint32 target_address, uint32 position_address);
+uint32 sub_8002F0C8(uint32 control_address);
+uint32 sub_8002F614(uint32 target_address, uint32 first, uint32 second, uint32 third, uint32 fourth, uint32 vector_address);
+uint32 sub_800C7A34(uint32 actor_address);
+uint32 sub_800C7D90(uint32 actor_address);
+uint32 sub_800C7DA0(uint32 actor_address);
+uint32 sub_800C9CFC(uint32 actor_address);
+uint32 sub_800CA188(uint32 actor_address);
+
+uint32 sub_800C820C(uint32 actor_address);
+uint32 sub_800C84F4(uint32 actor_address);
+uint32 sub_800C94B4(uint32 actor_address);
+uint32 sub_800C96E4(uint32 actor_address);
+uint32 sub_800C9708(uint32 actor_address);
+uint32 sub_800C979C(uint32 actor_address);
+uint32 sub_800C99F0(uint32 actor_address);
+
+uint32 sub_800CB204(uint32 actor_address);
+uint32 sub_800CCA90(uint32 actor_address);
+uint32 sub_800CCD00_shared(uint32 actor_address);
+uint32 sub_800CCE58(uint32 actor_address);
+uint32 sub_800CD078_shared(uint32 actor_address);
+uint32 sub_800CD8CC_shared(uint32 actor_address);
+uint32 sub_800CE054(uint32 actor_address);
+uint32 sub_800CE3D8(uint32 actor_address);
+uint32 sub_800CE430(uint32 actor_address);
+uint32 sub_800CE514(uint32 actor_address);
+uint32 sub_800CE58C(uint32 actor_address);
+uint32 sub_800CE6E4(uint32 actor_address);
+uint32 sub_800CE6F0(uint32 actor_address);
+uint32 sub_800CE904(uint32 actor_address);
+uint32 sub_800D07A8(uint32 actor_address);
+uint32 sub_800D1A78_shared(uint32 actor_address);
+uint32 sub_800D3460_shared(uint32 actor_address);
+
+uint32 sub_800176AC(uint32 mask_size);
+uint32 sub_800CF58C_shared(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800CFCE0(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+uint32 sub_800D05DC(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800D0D30_shared(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+uint32 sub_800D80B8(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800D880C(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800CFDFC(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+uint32 sub_800D0E4C(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+uint32 sub_800D8928(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800219DC(uint32 parameter_address);
+uint32 sub_800CFEAC(uint32 saved_argument);
+uint32 sub_800D0EFC(uint32 saved_argument);
+uint32 sub_800D89D8(uint32 saved_argument);
+
+uint32 sub_800CB4D0(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CB53C(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CB984(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CB9F0(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CCA50(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CCD30(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800D00A8(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800D0388(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800DF750(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800DF9D0(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800E1418(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800E1484(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+
+uint32 sub_800C76D4(uint32 container_address, uint32 point_address);
+uint32 sub_800D4A74(uint32 container_address, uint32 point_address);
+uint32 sub_800D645C_shared(uint32 container_address, uint32 point_address);
+
+uint32 sub_800C85BC_shared(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+uint32 sub_800C9864_shared(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+uint32 sub_800C9AB8(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+
+uint32 sub_800C8800(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+uint32 sub_800C9AA8(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+uint32 sub_800C9CFC_shared(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+
+uint32 sub_800D53DC(uint32 actor_address, uint32 parent_address, sint32 joint_index);
+uint32 sub_800D6DC4(uint32 actor_address, uint32 parent_address, sint32 joint_index);
+
+uint32 sub_800371C4(uint32 object_address, uint32 value);
+uint32 sub_800C7F8C(uint32 actor_address);
+uint32 sub_800C9818(uint32 actor_address);
+
+uint32 create_grenade_actor_800D5450(uint32 reference_value, uint32 parent_address, sint32 joint_index, uint32 mode, uint32 unused_argument, uint32 source_address, uint32 configuration);
+uint32 create_grenade_actor_800D6E38(uint32 reference_value, uint32 parent_address, sint32 joint_index, uint32 mode, uint32 unused_argument, uint32 source_address, uint32 configuration);
+
+void sub_800D2808(uint32 target_value, uint32 record_address);
+void sub_800D41F0(uint32 target_value, uint32 record_address);
+
+uint32 actor_dispatch_step_800D0F78(uint32 actor_address);
+uint32 actor_dispatch_step_800D2C84(uint32 actor_address);
+uint32 sub_800CE428(uint32 actor_address);
+uint32 sub_800CF264(uint32 actor_address);
+uint32 sub_800CFE10(uint32 actor_address);
+uint32 sub_800D0198(uint32 actor_address);
+uint32 sub_800D0294(uint32 actor_address);
+uint32 sub_800D0498(uint32 actor_address);
+uint32 sub_800D058C(uint32 actor_address);
+uint32 sub_800D06EC(uint32 actor_address);
+uint32 sub_800D0E60(uint32 actor_address);
+uint32 sub_800D1178(uint32 actor_address);
+uint32 sub_800D129C(uint32 actor_address);
+uint32 sub_800D1850(uint32 actor_address);
+uint32 sub_800D2848(uint32 actor_address);
+uint32 sub_800D2960(uint32 actor_address);
+uint32 sub_800D2B60(uint32 actor_address);
+uint32 sub_800D3238(uint32 actor_address);
+uint32 sub_800DF950(uint32 actor_address, uint32 packet_address);
+uint32 sub_800DFFC4(uint32 actor_address);
+uint32 sub_800E2D80(uint32 actor_address);
+
+uint32 create_gas_effect_actor_800E2C74(uint32 source_address, uint32 value, uint32 mode);
+uint32 sub_800DFEB8(uint32 source_address, uint32 value, uint32 mode);
+
+
+uint32 actor_dispatch_step_800D22A8(uint32 selected_sound);
+uint32 sub_800D1FFC(void);
+uint32 sub_800D256C(uint32 actor_address);
+uint32 sub_800D2654(uint32 record_address);
+uint32 sub_800D39E4(void);
+uint32 sub_800D3C90(uint32 selected_sound);
+uint32 sub_800D3F54(uint32 actor_address);
+uint32 sub_800D403C(uint32 record_address);
+
+uint32 blur_packet_step_800CF3EC(void);
+uint32 blur_packet_step_800CF58C(uint32 packet_address, uint32 actor_address, uint32 value, uint32 buffer_index, uint32 first_mode, uint32 second_mode);
+uint32 blur_packet_step_800D043C(void);
+uint32 sub_800CFB44(uint32 actor_address);
+uint32 sub_800D7F18(void);
+uint32 sub_800D8670(uint32 actor_address);
+uint32 update_blur_actor_800D0B94(uint32 actor_address);
+
+uint32 sub_800931A4(uint32 packet_address, uint32 mode);
+uint32 sub_800E0AC4(uint32 packet_address);
+
+uint32 refresh_object_from_record_800D27D0(uint32 object_address, uint32 record_address);
+uint32 sub_800CC598(uint32 actor_address);
+uint32 sub_800D1AA0(uint32 object_address, uint32 record_address);
+uint32 sub_800D29BC(void);
+uint32 sub_800D33A4(uint32 actor_address);
+uint32 sub_800E3BFC(uint32 object_address, uint32 record_address);
+uint32 trigger_effect_when_state_two_800CDE24(uint32 actor_address);
+uint32 update_periodic_effect_clock_800D2368(void);
+uint32 update_periodic_effect_clock_800D3D50(void);
+
+uint32 activate_record_if_requested_800C8304(uint32 actor_address);
+uint32 actor_dispatch_step_800D5FD0(uint32 index, uint32 output_address);
+uint32 initialize_actor_state_five_800CFB88(uint32 actor_address);
+uint32 initialize_actor_state_five_800D0014(uint32 actor_address);
+uint32 refresh_actor_hazard_snapshot_800CFB98(uint32 actor_address);
+uint32 sub_800C8074(void);
+uint32 sub_800C8248(uint32 actor_address);
+uint32 sub_800C9900(void);
+uint32 sub_800C9AD4(uint32 actor_address);
+uint32 sub_800C9B90(uint32 actor_address);
+uint32 sub_800CE1B0(uint32 actor_address);
+uint32 sub_800CE62C(uint32 actor_address);
+uint32 sub_800CF70C(uint32 actor_address);
+uint32 sub_800D5B44(uint32 index, uint32 output_address);
+
+sint32 sub_8005E8C4(uint32 object_address, uint32 current_zone, uint32 destination_zone);
+uint32 actor_dispatch_step_800CDD84(uint32 actor_address);
+uint32 actor_dispatch_step_800CF498(void);
+uint32 advance_actor_in_linked_hazard_800CFC0C(uint32 actor_address);
+uint32 advance_actor_in_linked_hazard_800D15F4(uint32 actor_address);
+uint32 sub_800CED88(uint32 actor_address);
+uint32 sub_800CF76C(uint32 actor_address);
+uint32 sub_800CFCA8(uint32 actor_address);
+uint32 sub_800D0120(uint32 actor_address);
+uint32 sub_800D0770(uint32 actor_address);
+uint32 sub_800D1690(uint32 actor_address);
+uint32 sub_800D1B08(uint32 actor_address);
+
+uint32 actor_dispatch_step_800D472C(uint32 container_address, uint32 point_address, sint32 first_value, sint32 second_value, sint32 third_value);
+uint32 apply_record_orientation_request_800CD0E8(uint32 actor_address);
+uint32 sub_800CCC58(uint32 actor_address);
+uint32 sub_800CE974(uint32 actor_address);
+uint32 sub_800D5C88(uint32 container_address, uint32 point_address, sint32 first_value, sint32 second_value, sint32 third_value);
+uint32 sub_800D5FD0(uint32 container_address, uint32 point_address);
+uint32 sub_800D6114(uint32 container_address, uint32 point_address, sint32 first_value, sint32 second_value, sint32 third_value);
+uint32 update_actor_spatial_request_800CE058(uint32 actor_address);
+uint32 update_actor_spatial_request_800CE4E4(uint32 actor_address);
+
+uint32 actor_dispatch_step_800CFEEC(uint32 actor_address);
+uint32 dispatch_actor_state_requests_800D1420(uint32 actor_address);
+uint32 dispatch_actor_substate_requests_800D01F4(uint32 actor_address);
+uint32 dispatch_actor_substate_requests_800D1BDC(uint32 actor_address);
+uint32 sub_800CC8D4(void);
+uint32 sub_800CCA94(uint32 actor_address);
+uint32 sub_800CE160(void);
+uint32 sub_800CE320(uint32 actor_address);
+uint32 sub_800CE504(uint32 actor_address);
+uint32 sub_800D2E08(uint32 actor_address);
+
+void initialize_packet_colors_800E24B8(uint32 packet_address, sint32 packet_count);
+void sub_800D82E8(uint32 packet_address, sint32 packet_count);
+void sub_800E6318(uint32 packet_address);
+
+uint32 sub_80036E78(uint32 object_address, sint32 motion, uint32 mode, uint32 blend);
+uint32 sub_800C9A58(uint32 actor_address, sint32 state);
+uint32 sub_800CA628(uint32 actor_address, sint32 state);
+uint32 sub_800CB2E4(uint32 actor_address, sint32 state);
+uint32 sub_800CBEB4(uint32 actor_address, sint32 state);
+
+uint32 sub_800D8B00(uint32 actor_address, uint32 owner_value, uint32 source_value, uint32 side_length, uint32 mode);
+uint32 sub_800E2CD0(uint32 actor_address, uint32 owner_value, uint32 source_value, uint32 side_length, uint32 mode);
+
+uint32 sub_800D8BCC(uint32 owner_value, uint32 source_value, uint32 side_length, uint32 mode);
+uint32 sub_800E2D9C(uint32 owner_value, uint32 source_value, uint32 side_length, uint32 mode);
+
+uint32 alert_factory_step_800CFE68(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 create_alert_actor_800CD914(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 create_alert_actor_800D77E0(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800CC810(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800CCBB8(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800CD638(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800D0210(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800D7504(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+
+uint32 sub_800CA2B0(uint32 actor_address, sint32 state);
+uint32 sub_800CBB3C(uint32 actor_address, sint32 state);
+
+uint32 initialize_direction_options_800C78FC(uint32 actor_address);
+
+uint32 select_actor_mode_state_800CE2E8(uint32 actor_address);
+uint32 sub_800CE668(uint32 actor_address);
+uint32 sub_800CF9C4(uint32 actor_address);
+uint32 sub_800CFCD0(uint32 actor_address);
+uint32 sub_800D0050(uint32 actor_address);
+uint32 zone_state_step_800CDFDC(uint32 actor_address);
+
+uint32 prepare_record_motion_branch_800C9158(uint32 actor_address, sint32 state);
+uint32 prepare_record_motion_branch_800CA9E4(uint32 actor_address, sint32 state);
+uint32 state_progress_step_800CF498(uint32 actor_address);
+uint32 sub_800CE248(uint32 actor_address);
+uint32 sub_800CFC30(uint32 actor_address);
+uint32 sub_800D0094(uint32 actor_address);
+uint32 sub_800D1A7C(uint32 actor_address);
+
+uint32 motion_dispatch_step_800CFEEC(uint32 actor_address);
+uint32 sub_800CB458(uint32 actor_address, sint32 state);
+uint32 sub_800CCCE4(uint32 actor_address, sint32 state);
+uint32 sub_800D1604(uint32 actor_address);
+uint32 sub_800D2FEC(uint32 actor_address);
+
+uint32 sub_800C875C(uint32 actor_address);
+uint32 sub_800C94BC(uint32 actor_address, sint32 state);
+uint32 sub_800C9FE8(uint32 actor_address);
+uint32 sub_800CAD48(uint32 actor_address, sint32 state);
+
+uint32 read_actor_byte_options_800C79D8(uint32 actor_address);
+uint32 select_actor_followup_substate_800CE38C(uint32 actor_address);
+uint32 select_actor_followup_substate_800CFD74(uint32 actor_address);
+uint32 sub_800C9078(uint32 actor_address, sint32 state);
+uint32 sub_800C9264(uint32 actor_address);
+uint32 sub_800CA904(uint32 actor_address, sint32 state);
+
+uint32 select_actor_global_mode_800CFEEC(uint32 actor_address);
+uint32 sub_800C964C(uint32 actor_address, sint32 state);
+uint32 sub_800CAED8(uint32 actor_address, sint32 state);
+uint32 sub_800CDB38(uint32 actor_address);
+uint32 sub_800CF520(uint32 actor_address);
+
+uint32 sub_800C7044(uint32 actor_address);
+uint32 sub_800C88D0(uint32 actor_address);
+uint32 visibility_route_step_800CF498(uint32 actor_address);
+
+uint32 sub_8005F178(uint32 object_address, uint32 point_address);
 
 #endif

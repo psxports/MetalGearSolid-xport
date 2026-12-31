@@ -52,4 +52,58 @@ uint32 sub_800CAE38(uint32 argument, uint32 context);
 
 uint32 sub_800CA9B0(uint32 vertices_address, uint32 count, uint32 context);
 
+uint32 sub_800C6160(uint32 actor_address, uint32 row, uint32 phase, uint32 slot);
+
+uint32 sub_800C6D20(uint32 actor_address, uint32 row, uint32 phase, uint32 direction);
+
+uint32 sub_800C6668(uint32 actor_address);
+
+uint32 sub_800C5CC0(uint32 actor_address);
+
+uint32 sub_800C5D6C(void);
+
+uint32 sub_800CA1B4(uint32 actor_address, uint32 record_index, uint32 position_address, uint32 rotation_address, uint32 width, uint32 height);
+
+uint32 sub_800CF6A8(uint32 texture_address, uint32 rectangle_address);
+
+uint64 sub_800CF718(uint32 actor_address, uint32 record_address, uint32 packet_address, uint32 character_offset);
+
+static uint32 sub_800CF7D8(uint32 actor_address, uint32 record_address, uint32 packet_address);
+
+uint32 sub_800CF8A0(uint32 character);
+
+uint32 sub_800CF854(uint32 actor_address);
+
+uint32 sub_800CF8BC(uint32 actor_address);
+
+uint32 sub_800CA93C(void);
+uint32 sub_800CFB58(uint32 actor_address);
+uint32 sub_800CFD78(void);
+
+static void sub_800CF514_opening(uint32 actor_address);
+void sub_800CF5B4(uint32 actor_address);
+
+static uint32 sub_800CD0E8_opening(uint32 actor_address, uint32 unused_first, uint32 unused_second);
+uint32 sub_800CB924(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800CBA74(uint32 first_argument, uint32 second_argument);
+uint32 sub_800CD1B0(uint32 first_argument, uint32 second_argument);
+
+uint32 sub_800C8270(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800C89C4(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800C8AE0(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+static uint32 sub_800C8B90(uint32 saved_argument);
+
+uint32 sub_800CCCE8(uint32 actor_address, uint32 packet_address);
+uint32 sub_800CD35C(uint32 actor_address);
+
+uint32 sub_800CD250(uint32 source_address, uint32 value, uint32 mode);
+
+
+uint32 sub_800C80D0(void);
+uint32 sub_800C8828(uint32 actor_address);
+
+uint32 sub_800CFE0C(uint32 packet_address);
+
 #endif

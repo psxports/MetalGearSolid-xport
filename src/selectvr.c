@@ -967,9 +967,20 @@ uint32 selectvr_update_fade(uint32 actor_address)
     duration = r_u32(actor_address + 0x28);
     flags = r_u32(actor_address + 0x34);
     numerator = (progress << 8) - progress;
-    if (duration == 0 || (duration == 0xFFFFFFFF && numerator == 0x80000000))
-        abort();
-    brightness = (uint32)((sint32)numerator / (sint32)duration);
+    if (duration == 0)
+    {
+        brightness = (sint32)numerator < 0 ? 1 : 0xFFFFFFFF;
+        trap(0x1C00);
+    }
+    else if (duration == 0xFFFFFFFF && numerator == 0x80000000)
+    {
+        brightness = 0x80000000;
+        trap(0x1800);
+    }
+    else
+    {
+        brightness = (uint32)((sint32)numerator / (sint32)duration);
+    }
     if (flags & 1)
         brightness = 255 - brightness;
     if (r_u32(0x800AE0A8) == 0)

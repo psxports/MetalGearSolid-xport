@@ -30,4 +30,38 @@ uint32 sub_800C6BD8(uint32 actor_address);
 uint32 sub_800C6DB0(uint32 actor_address);
 uint32 sub_800C6180(uint32 unused_parameter, uint32 vector_address);
 
+uint32 sub_800CA18C(void);
+
+uint32 sub_800CA28C(void);
+
+uint32 sub_800CA2BC(void);
+
+uint32 sub_800C9D54(void);
+
+static uint32 sub_800C9F34(uint32 actor_address, uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800CA03C(uint32 red, uint32 green, uint32 blue);
+
+uint32 sub_800CA0EC(void);
+
+uint32 sub_800C81A4(uint32 actor_address, uint32 unused_first, uint32 unused_second);
+uint32 sub_800C826C(uint32 first_argument, uint32 second_argument);
+
+static uint32 sub_800C5CB0_d03a(uint32 actor_address);
+static uint32 sub_800C5D68(uint32 actor_address);
+uint32 sub_800C5A80(uint32 actor_address);
+
+static uint32 sub_800C5E30(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+
+uint32 sub_800C6074(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+
+uint32 sub_800C7DA4(uint32 actor_address, uint32 packet_address);
+uint32 sub_800C8418(uint32 actor_address);
+
+uint32 sub_800C830C(uint32 source_address, uint32 value, uint32 mode);
+
+
+static uint32 sub_800C7390_d03a(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+static uint32 sub_800C766C(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+
 #endif

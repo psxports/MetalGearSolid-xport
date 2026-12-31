@@ -305,9 +305,20 @@ uint32 sub_800C8FF4(uint32 actor_address)
     duration = r_u32(actor_address + 0x28);
     flags = r_u32(actor_address + 0x34);
     numerator = (progress << 8) - progress;
-    if (duration == 0 || (duration == 0xFFFFFFFF && numerator == 0x80000000))
-        abort();
-    brightness = (uint32)((sint32)numerator / (sint32)duration);
+    if (duration == 0)
+    {
+        brightness = (sint32)numerator < 0 ? 1 : 0xFFFFFFFF;
+        trap(0x1C00);
+    }
+    else if (duration == 0xFFFFFFFF && numerator == 0x80000000)
+    {
+        brightness = 0x80000000;
+        trap(0x1800);
+    }
+    else
+    {
+        brightness = (uint32)((sint32)numerator / (sint32)duration);
+    }
     if (flags & 1)
         brightness = 255 - brightness;
     if (r_u32(0x800AE0A8) == 0)
@@ -661,9 +672,20 @@ uint32 sub_800C94F8(uint32 actor_address)
         progress = r_u32(field_address + 4);
         product *= progress;
         divisor = r_u32(field_address);
-        if (divisor == 0 || (divisor == 0xFFFFFFFF && product == 0x80000000))
-            abort();
-        brightness = (uint32)((sint32)product / (sint32)divisor);
+        if (divisor == 0)
+        {
+            brightness = (sint32)product < 0 ? 1 : 0xFFFFFFFF;
+            trap(0x1C00);
+        }
+        else if (divisor == 0xFFFFFFFF && product == 0x80000000)
+        {
+            brightness = 0x80000000;
+            trap(0x1800);
+        }
+        else
+        {
+            brightness = (uint32)((sint32)product / (sint32)divisor);
+        }
         brightness += r_u32(field_address + 8);
         if ((sint32)brightness >= 256)
             brightness = 255;
@@ -952,7 +974,7 @@ uint32 sub_800C6DB0(uint32 actor_address)
     codes[2] = (uint16)string_code(0x800CA3E0);
     codes[3] = (uint16)string_code(0x800CA3E8);
     codes[4] = (uint16)string_code(0x800CA3F0);
-    message = sub_800D8A18(r_u16(actor_address + 0x58), 5, xport_host_ref(codes));
+    message = sub_800DA6C4(r_u16(actor_address + 0x58), 5, xport_host_ref(codes));
     switch (message)
     {
     case 0:
@@ -1065,4 +1087,533 @@ uint32 sub_800C6180(uint32 unused_parameter, uint32 vector_address)
         ++count;
     }
     return count;
+}
+
+uint32 sub_800CA18C(void)
+{
+    FUNCTION_MARKER(0x800CA18C, "d03a");
+    uint32 result;
+    w_u16(0x800C59FA, 226);
+    w_u16(0x800C5A02, 196);
+    for (uint32 strip = 0; strip < 15; ++strip) {
+        DrawSync(0);
+        PSX_RECT *source = xport_guest_ptr(0x800C5A00, sizeof(PSX_RECT));
+        if (!source) {
+            abort();
+        }
+        size_t bytes = 1024;
+        if (source->w >= 0 && source->h >= 0) {
+            size_t transfer_bytes = (size_t)source->w * source->h * 2;
+            if (bytes < transfer_bytes) {
+                bytes = transfer_bytes;
+            }
+        }
+        uint32 *pixels = xport_guest_ptr(0x800B5F98, bytes);
+        if (!pixels) {
+            abort();
+        }
+        StoreImage(source, pixels);
+        DrawSync(0);
+        for (uint32 index = 0; index < 512; ++index) {
+            uint32 pixel = r_u16(0x800B5F98 + index * 2);
+            w_u16(0x800B5F98 + index * 2, sub_800CA114(pixel));
+        }
+        PSX_RECT *destination = xport_guest_ptr(0x800C59F8, sizeof(PSX_RECT));
+        if (!destination) {
+            abort();
+        }
+        bytes = 1024;
+        if (destination->w >= 0 && destination->h >= 0) {
+            size_t transfer_bytes = (size_t)destination->w * destination->h * 2;
+            if (bytes < transfer_bytes) {
+                bytes = transfer_bytes;
+            }
+        }
+        pixels = xport_guest_ptr(0x800B5F98, bytes);
+        if (!pixels) {
+            abort();
+        }
+        LoadImagePSX(destination, pixels);
+        result = r_u16(0x800C5A02) + 2;
+        uint32 destination_y = r_u16(0x800C59FA) + 2;
+        w_u16(0x800C5A02, result);
+        w_u16(0x800C59FA, destination_y);
+    }
+    return result;
+}
+
+uint32 sub_800CA28C(void)
+{
+    FUNCTION_MARKER(0x800CA28C, "d03a");
+    sub_8007BB34(0x800CA18C, 0x800CA114);
+    return 0;
+}
+
+uint32 sub_800CA2BC(void)
+{
+    FUNCTION_MARKER(0x800CA2BC, "d03a");
+    uint32 actor_address = actor_new(7, 0x24);
+    if (!actor_address) {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800CA284, 0x800C9EF4, 0x800CA448);
+    if ((sint32)sub_800CA28C() < 0) {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    return actor_address;
+}
+
+uint32 sub_800C9D54(void)
+{
+    FUNCTION_MARKER(0x800C9D54, "d03a");
+    uint32 result;
+    w_u16(0x800C59EA, 226);
+    w_u16(0x800C59F2, 196);
+    for (uint32 strip = 0; strip < 15; ++strip) {
+        DrawSync(0);
+        PSX_RECT *source = xport_guest_ptr(0x800C59F0, sizeof(PSX_RECT));
+        if (!source) {
+            abort();
+        }
+        size_t bytes = 1024;
+        if (source->w >= 0 && source->h >= 0) {
+            size_t transfer_bytes = (size_t)source->w * source->h * 2;
+            if (bytes < transfer_bytes) {
+                bytes = transfer_bytes;
+            }
+        }
+        uint32 *pixels = xport_guest_ptr(0x800B5F98, bytes);
+        if (!pixels) {
+            abort();
+        }
+        StoreImage(source, pixels);
+        DrawSync(0);
+        for (uint32 index = 0; index < 512; ++index) {
+            uint32 pixel = r_u16(0x800B5F98 + index * 2);
+            w_u16(0x800B5F98 + index * 2, sub_800C9CEC(pixel));
+        }
+        PSX_RECT *destination = xport_guest_ptr(0x800C59E8, sizeof(PSX_RECT));
+        if (!destination) {
+            abort();
+        }
+        bytes = 1024;
+        if (destination->w >= 0 && destination->h >= 0) {
+            size_t transfer_bytes = (size_t)destination->w * destination->h * 2;
+            if (bytes < transfer_bytes) {
+                bytes = transfer_bytes;
+            }
+        }
+        pixels = xport_guest_ptr(0x800B5F98, bytes);
+        if (!pixels) {
+            abort();
+        }
+        LoadImagePSX(destination, pixels);
+        result = r_u16(0x800C59F2) + 2;
+        uint32 destination_y = r_u16(0x800C59EA) + 2;
+        w_u16(0x800C59F2, result);
+        w_u16(0x800C59EA, destination_y);
+    }
+    return result;
+}
+
+static uint32 sub_800C9F34(uint32 actor_address, uint32 red, uint32 green, uint32 blue)
+{
+    FUNCTION_MARKER(0x800C9F34, "d03a");
+    sub_8007BB34(0x800C9D54, 0x800C9CEC);
+    uint32 packets = allocate_heap2_block(0x30);
+    w_u32(actor_address + 0x20, packets);
+    if (!packets) {
+        report_assertion(0x800CA448, 0xA1);
+    }
+    w_u8(packets + 3, 1);
+    w_u8(packets + 0xB, 1);
+    w_u8(packets + 0x13, 3);
+    w_u8(packets + 0x17, 0x62);
+    w_u16(packets + 0x18, 0xFF80);
+    w_u16(packets + 0x1A, 0xFFF1);
+    w_u16(packets + 0x1C, 256);
+    w_u32(packets + 4, 0xE1000220);
+    w_u32(packets + 0xC, 0xE1000220);
+    w_u16(packets + 0x1E, 30);
+    uint32 first = r_u32(packets + 0x10);
+    uint32 second = r_u32(packets + 0x14);
+    uint32 third = r_u32(packets + 0x18);
+    uint32 fourth = r_u32(packets + 0x1C);
+    w_u32(packets + 0x20, first);
+    w_u32(packets + 0x24, second);
+    w_u32(packets + 0x28, third);
+    w_u32(packets + 0x2C, fourth);
+    w_u8(packets + 0x14, red);
+    w_u8(packets + 0x15, green);
+    w_u8(packets + 0x16, blue);
+    w_u8(packets + 0x24, red);
+    w_u8(packets + 0x25, green);
+    w_u8(packets + 0x26, blue);
+    return 0;
+}
+
+uint32 sub_800CA03C(uint32 red, uint32 green, uint32 blue)
+{
+    FUNCTION_MARKER(0x800CA03C, "d03a");
+    uint32 actor_address = actor_new(7, 0x24);
+    if (!actor_address) {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800C9E4C, 0x800C9EF4, 0x800CA448);
+    uint32 red_component = (red & 0x7FFF) - (red & 0x8000);
+    uint32 green_component = (green & 0x7FFF) - (green & 0x8000);
+    uint32 blue_component = (blue & 0x7FFF) - (blue & 0x8000);
+    if ((sint32)sub_800C9F34(actor_address, red_component, green_component, blue_component) < 0) {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    return actor_address;
+}
+
+uint32 sub_800CA0EC(void)
+{
+    FUNCTION_MARKER(0x800CA0EC, "d03a");
+    return sub_800CA03C(0x40, 0x20, 0);
+}
+
+uint32 sub_800C826C(uint32 first_argument, uint32 second_argument)
+{
+    uint32 actor_address;
+
+    FUNCTION_MARKER(0x800C826C, "d03a");
+    actor_address = actor_new(3, 0x88);
+    if (!actor_address)
+    {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800C7FC0, 0x800C8170, 0x800CA424);
+    if ((sint32)sub_800C81A4(actor_address, first_argument, second_argument) < 0)
+    {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    w_u32(actor_address + 0x20, second_argument);
+    w_u32(actor_address + 0x24, first_argument);
+    return actor_address;
+}
+
+static uint32 sub_800C5D68(uint32 actor_address)
+{
+    uint32 object_address, mesh_address, flags;
+
+    FUNCTION_MARKER(0x800C5D68, "d03a");
+    object_address = r_u32(actor_address + 0x20);
+    mesh_address = r_u32(object_address);
+    flags = r_u32(mesh_address + 0x28);
+    if (flags & 0x80)
+    {
+        object_address = r_u32(actor_address + 0x24);
+        flags = r_u32(object_address + 0x24) | 0x100;
+        w_u32(object_address + 0x24, flags);
+        return flags;
+    }
+    object_address = r_u32(actor_address + 0x24);
+    flags = r_u32(object_address + 0x24) & 0xFFFFFEFF;
+    w_u32(object_address + 0x24, flags);
+    sub_800C5A80(actor_address);
+    return sub_800C5CB0_d03a(actor_address);
+}
+
+static uint32 sub_800C5E30(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue)
+{
+    uint32 primitive_address, state, code, texture_address, slot_address, packet_address;
+    uint32 index, u, width, v, height, right, bottom, attribute, vertex_address;
+    uint32 address, left_address, lane, left_word, right_word, mask, first_word, second_word;
+
+    FUNCTION_MARKER(0x800C5E30, "d03a");
+    primitive_address = sub_8001C50C(0x12, 1, 0, actor_address + 0x28, 0);
+    if (primitive_address)
+    {
+        sub_800189C0(primitive_address);
+        state = r_u32(0x800AE130);
+        w_u16(primitive_address + 0x28, state);
+    }
+    w_u32(actor_address + 0x24, primitive_address);
+    if (!primitive_address)
+    {
+        return 0xFFFFFFFF;
+    }
+    w_u16(primitive_address + 0x28, 0);
+    code = string_code(0x800CA3B0);
+    texture_address = sub_8001E310(code);
+    if (!texture_address)
+    {
+        return 0xFFFFFFFF;
+    }
+    slot_address = primitive_address;
+    for (index = 0; index < 2; ++index)
+    {
+        packet_address = r_u32(slot_address + 0x40);
+        w_u8(packet_address + 3, 9);
+        w_u8(packet_address + 7, 0x2E);
+        w_u8(packet_address + 4, red);
+        w_u8(packet_address + 5, green);
+        w_u8(packet_address + 6, blue);
+        u = r_u8(texture_address + 8);
+        width = r_u8(texture_address + 10);
+        v = r_u8(texture_address + 9);
+        height = r_u8(texture_address + 11);
+        right = u + width;
+        w_u8(packet_address + 0xD, v);
+        w_u8(packet_address + 0x15, v);
+        bottom = v + height;
+        w_u8(packet_address + 0xC, u);
+        w_u8(packet_address + 0x14, right);
+        w_u8(packet_address + 0x1C, u);
+        w_u8(packet_address + 0x1D, bottom);
+        w_u8(packet_address + 0x24, right);
+        w_u8(packet_address + 0x25, bottom);
+        attribute = r_u16(texture_address + 4);
+        w_u16(packet_address + 0x16, attribute);
+        attribute = r_u16(texture_address + 6);
+        w_u16(packet_address + 0xE, attribute);
+        slot_address += 4;
+    }
+    vertex_address = actor_address + 0x28;
+    for (index = 0; index < 4; ++index)
+    {
+        address = 0x800ADAF4;
+        left_address = address + 3;
+        lane = left_address & 3;
+        left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+        left_word <<= (3 - lane) * 8;
+        lane = address & 3;
+        right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+        mask = 0xFFFFFFFF >> (lane * 8);
+        first_word = (left_word & ~mask) | (right_word >> (lane * 8));
+        address = 0x800ADAF4 + 4;
+        left_address = address + 3;
+        lane = left_address & 3;
+        left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+        left_word <<= (3 - lane) * 8;
+        lane = address & 3;
+        right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+        mask = 0xFFFFFFFF >> (lane * 8);
+        second_word = (left_word & ~mask) | (right_word >> (lane * 8));
+        address = vertex_address;
+        left_address = address + 3;
+        lane = left_address & 3;
+        w_masked_u32(left_address & 0xFFFFFFFC, first_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+        lane = address & 3;
+        w_masked_u32(address & 0xFFFFFFFC, first_word << (lane * 8), (0xF << lane) & 0xF);
+        address = vertex_address + 4;
+        left_address = address + 3;
+        lane = left_address & 3;
+        w_masked_u32(left_address & 0xFFFFFFFC, second_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+        lane = address & 3;
+        w_masked_u32(address & 0xFFFFFFFC, second_word << (lane * 8), (0xF << lane) & 0xF);
+        w_u16(vertex_address, index & 1 ? 0x190 : 0xFE70);
+        w_u16(vertex_address + 4, index & 2 ? 0x190 : 0xFE70);
+        vertex_address += 8;
+    }
+    primitive_address = r_u32(actor_address + 0x24);
+    w_u32(primitive_address + 0x14, 0);
+    primitive_address = r_u32(actor_address + 0x24);
+    w_u32(primitive_address + 0x18, 0xFFFF86E8);
+    primitive_address = r_u32(actor_address + 0x24);
+    w_u32(primitive_address + 0x1C, 0);
+    w_u32(actor_address + 0x20, reference_address);
+    address = actor_address + 0x48;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, packed_first >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, packed_first << (lane * 8), (0xF << lane) & 0xF);
+    address = actor_address + 0x4C;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, packed_second >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, packed_second << (lane * 8), (0xF << lane) & 0xF);
+    w_u32(actor_address + 0x50, first_value_address);
+    w_u32(actor_address + 0x54, second_value_address);
+    return 0;
+}
+
+uint32 sub_800C6074(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument)
+{
+    uint32 actor_address;
+
+    FUNCTION_MARKER(0x800C6074, "d03a");
+    (void)unused_argument;
+    actor_address = actor_new(5, 0x58);
+    if (!actor_address)
+    {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800C5D68, 0x800C5DF0, 0x800CA3B8);
+    if ((sint32)sub_800C5E30(actor_address, reference_address, packed_first, packed_second, first_value_address, second_value_address, red, green, blue) < 0)
+    {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    return actor_address;
+}
+
+uint32 sub_800C8418(uint32 actor_address)
+{
+    uint32 allocation_address, mode;
+
+    FUNCTION_MARKER(0x800C8418, "d03a");
+    allocation_address = allocate_heap2_block(0x490);
+    w_u32(actor_address + 0x28, allocation_address);
+    if (!allocation_address)
+    {
+        w_u32(actor_address + 0x40, 0);
+        return 0;
+    }
+    w_u8(allocation_address + 3, 1);
+    mode = r_u32(actor_address + 0x58);
+    w_u8(allocation_address + 0xB, 1);
+    w_u32(allocation_address + 4, ((mode << 5) & 0x9FF) | 0xE1000200);
+    mode = r_u32(actor_address + 0x58);
+    w_u32(allocation_address + 0xC, ((mode << 5) & 0x9FF) | 0xE1000200);
+    sub_800C7DA4(actor_address, allocation_address + 0x10);
+    return sub_800C7DA4(actor_address, allocation_address + 0x250);
+}
+
+uint32 sub_800C830C(uint32 source_address, uint32 value, uint32 mode)
+{
+    uint32 actor_address, context_value;
+    uint32 address, left_address, lane, left_word, right_word, mask;
+    uint32 first_word, second_word;
+
+    FUNCTION_MARKER(0x800C830C, "d03a");
+    actor_address = actor_new(3, 0x88);
+    if (!actor_address)
+    {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800C7FC0, 0x800C8170, 0x800CA424);
+    w_u32(actor_address + 0x48, 0x1000);
+    w_u32(actor_address + 0x50, 0x19A);
+    address = 0x800ADAF4;
+    left_address = address + 3;
+    lane = left_address & 3;
+    left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+    left_word <<= (3 - lane) * 8;
+    lane = address & 3;
+    right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+    mask = 0xFFFFFFFF >> (lane * 8);
+    first_word = (left_word & ~mask) | (right_word >> (lane * 8));
+    address = 0x800ADAF8;
+    left_address = address + 3;
+    lane = left_address & 3;
+    left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+    left_word <<= (3 - lane) * 8;
+    lane = address & 3;
+    right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+    mask = 0xFFFFFFFF >> (lane * 8);
+    second_word = (left_word & ~mask) | (right_word >> (lane * 8));
+    address = actor_address + 0x2C;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, first_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, first_word << (lane * 8), (0xF << lane) & 0xF);
+    address = actor_address + 0x30;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, second_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, second_word << (lane * 8), (0xF << lane) & 0xF);
+    address = source_address;
+    left_address = address + 3;
+    lane = left_address & 3;
+    left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+    left_word <<= (3 - lane) * 8;
+    lane = address & 3;
+    right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+    mask = 0xFFFFFFFF >> (lane * 8);
+    first_word = (left_word & ~mask) | (right_word >> (lane * 8));
+    address = source_address + 4;
+    left_address = address + 3;
+    lane = left_address & 3;
+    left_word = r_masked_u32(left_address & 0xFFFFFFFC, (1 << (lane + 1)) - 1);
+    left_word <<= (3 - lane) * 8;
+    lane = address & 3;
+    right_word = r_masked_u32(address & 0xFFFFFFFC, (0xF << lane) & 0xF);
+    mask = 0xFFFFFFFF >> (lane * 8);
+    second_word = (left_word & ~mask) | (right_word >> (lane * 8));
+    address = actor_address + 0x34;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, first_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, first_word << (lane * 8), (0xF << lane) & 0xF);
+    address = actor_address + 0x38;
+    left_address = address + 3;
+    lane = left_address & 3;
+    w_masked_u32(left_address & 0xFFFFFFFC, second_word >> ((3 - lane) * 8), (1 << (lane + 1)) - 1);
+    lane = address & 3;
+    w_masked_u32(address & 0xFFFFFFFC, second_word << (lane * 8), (0xF << lane) & 0xF);
+    context_value = r_u32(0x800AE130);
+    w_u32(actor_address + 0x64, 0xC85);
+    w_u32(actor_address + 0x50, 0);
+    w_u32(actor_address + 0x58, mode);
+    w_u32(actor_address + 0x5C, value);
+    w_u32(actor_address + 0x40, 0);
+    w_u32(actor_address + 0x44, 0);
+    w_u32(actor_address + 0x3C, 0);
+    w_u32(actor_address + 0x24, 0x3B8E);
+    w_u32(actor_address + 0x20, context_value);
+    return actor_address;
+}
+
+uint32 sub_800C81A4(uint32 actor_address, uint32 unused_first, uint32 unused_second)
+{
+    uint32 parameter_address, value;
+
+    FUNCTION_MARKER(0x800C81A4, "d03a");
+    (void)unused_first;
+    (void)unused_second;
+    if (gcl_get_option(0x63))
+    {
+        parameter_address = gcl_next_parameter();
+        gcl_parameter_to_vector(parameter_address, actor_address + 0x2C);
+        parameter_address = gcl_next_parameter();
+        gcl_parameter_to_vector(parameter_address, actor_address + 0x34);
+    }
+    value = gcl_option_integer_or(0x73, 0x1000);
+    w_u32(actor_address + 0x48, value);
+    value = gcl_option_integer_or(0x77, 0x19A);
+    w_u32(actor_address + 0x50, value);
+    value = gcl_option_integer_or(0x66, 0x80);
+    w_u32(actor_address + 0x54, value);
+    value = gcl_option_integer_or(0x62, 1);
+    w_u32(actor_address + 0x58, value);
+    value = sub_800C877C(0x72);
+    w_u32(actor_address + 0x5C, value);
+    value = gcl_option_integer_or(0x61, 0xC85);
+    w_u32(actor_address + 0x64, value);
+    w_u32(actor_address + 0x40, 0);
+    w_u32(actor_address + 0x44, 0);
+    w_u32(actor_address + 0x3C, 0);
+    return 0;
+}
+
+static uint32 sub_800C766C(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word)
+{
+    uint32 actor_address, result;
+
+    FUNCTION_MARKER(0x800C766C, "d03a");
+    actor_address = actor_new(3, 0x70);
+    if (actor_address == 0)
+    {
+        return actor_address;
+    }
+    actor_set_named(actor_address, 0x800C6DB0, 0x800C70A4, 0x800CA40C);
+    result = sub_800C7390_d03a(actor_address, first_word, second_word, third_word, fourth_word, fifth_word, sixth_word);
+    if ((sint32)result < 0)
+    {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    return actor_address;
 }

@@ -46,4 +46,10 @@ uint32 sub_800C96D0(uint32 current_address, uint32 target_address, uint32 packet
 
 uint32 sub_800C8880(uint32 actor_address);
 
+uint32 sub_800C8AF0(uint32 actor_address);
+uint32 sub_800C981C(uint32 record_address);
+
+sint32 sub_800CB6FC(uint32 actor_address, uint32 script_address);
+static uint32 sub_800CB7D8(uint32 script_address);
+
 #endif

@@ -34,4 +34,59 @@ uint32 sub_800CE84C(uint32 actor_address);
 
 uint32 sub_800C8980(uint32 actor_address);
 
+uint32 sub_800CB7D4(uint32 actor_address);
+
+uint32 sub_800CB8C0(uint32 actor_address, uint32 argument, uint32 context);
+
+uint32 sub_800CB2F4(uint32 actor_address);
+
+uint32 sub_800CBAF4(uint32 argument, uint32 context);
+
+uint32 sub_800C83C8(uint32 actor_address);
+
+uint32 sub_800C84E4(uint32 actor_address);
+
+uint32 sub_800C852C(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+sint32 sub_800C89C0(void);
+
+uint32 sub_800C8A40(uint32 actor_address);
+
+uint32 sub_800C8BFC(uint32 actor_address);
+
+uint32 sub_800C8E74(void);
+
+static uint32 sub_800C8108(uint32 actor_address);
+
+uint32 sub_800C804C(uint32 actor_address);
+
+uint32 sub_800C8220(void);
+
+sint32 sub_800C94E4(uint32 actor_address, uint32 context);
+static uint32 sub_800C8294_s03e(uint32 actor_address);
+uint32 sub_800C848C(uint32 actor_address);
+uint32 sub_800C9820(uint32 unused_argument, uint32 script_address);
+
+uint32 sub_800CCED4(uint32 actor_address, uint32 argument);
+uint32 sub_800CD08C(uint32 argument);
+
+uint32 sub_800C99B4(uint32 actor_address);
+
+uint32 sub_800C5F04(uint32 actor_address);
+
+uint32 sub_800C6138(void);
+
+uint32 sub_800C7A8C(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C7CCC(uint32 first_argument, uint32 second_argument);
+
+static uint32 sub_800C75E8(uint32 actor_address, uint32 identifier);
+
+uint32 sub_800C766C(uint32 actor_address, uint32 identifier);
+
+uint32 sub_800C76A8(uint32 actor_address);
+uint32 sub_800C7778(uint32 actor_address);
+uint32 sub_800C790C(uint32 actor_address);
+
+static uint32 sub_800C7390_s03e(uint32 actor_address, uint32 identifier);
+
 #endif

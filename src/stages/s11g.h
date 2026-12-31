@@ -71,4 +71,89 @@ uint32 sub_800CCB14(uint32 actor_address, uint32 position_address, uint32 direct
 
 uint32 sub_800CCE1C(uint32 position_address, uint32 direction_address, uint32 parameter);
 
+uint32 sub_800CCF74(uint32 object_address, uint32 resource, uint32 flags);
+
+uint32 sub_800D14F4(uint32 resource, uint32 model_context);
+
+uint32 sub_800C86B0(uint32 actor_address);
+
+uint32 sub_800C87E4(uint32 actor_address);
+
+uint32 sub_800C88A8(uint32 actor_address);
+
+uint32 sub_800C8948(uint32 actor_address, XportMemoryRef position_ref, XportMemoryRef rotation_ref, sint32 mode, uint32 context);
+
+sint32 sub_800C9554(void);
+
+uint32 sub_800C95D4(uint32 actor_address);
+
+uint32 sub_800C9790(uint32 actor_address);
+
+uint32 sub_800C9A08(void);
+
+uint32 sub_800C6B80(uint32 actor_address);
+
+uint32 sub_800C6AC4(uint32 actor_address);
+
+uint32 sub_800C6C98(void);
+
+uint32 sub_800CF09C(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800CF6F4(uint32 argument, uint32 context);
+
+
+static uint32 sub_800C8900_s11g(uint32 actor_address);
+
+static uint32 sub_800D11FC_s11g(uint32 actor_address, uint32 argument);
+uint32 sub_800D13B4(uint32 argument);
+
+uint32 sub_800D2C04(uint32 actor_address);
+
+uint32 sub_800C640C(uint32 actor_address, uint32 second_argument, uint32 first_argument, uint32 columns, uint32 rows);
+uint32 sub_800C664C(uint32 first_argument, uint32 second_argument);
+
+static uint32 sub_800C6868_s11g(uint32 actor_address, uint32 first_argument, uint32 second_argument);
+uint32 sub_800C68D4(uint32 first_argument, uint32 second_argument);
+
+uint32 sub_800C5F68(uint32 actor_address, uint32 identifier);
+
+uint32 sub_800C5FEC(uint32 actor_address, uint32 identifier);
+
+static uint32 sub_800C628C(uint32 actor_address);
+uint32 sub_800C6028(uint32 actor_address);
+uint32 sub_800C60F8(uint32 actor_address);
+
+uint32 sub_800C5D10(uint32 actor_address, uint32 identifier);
+
+static uint32 sub_800C8D94_s11g(uint32 actor_address);
+uint32 sub_800C8FC4(uint32 actor_address);
+uint32 sub_800C907C(uint32 actor_address);
+
+uint32 sub_800C9C1C(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800CA370(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800CA48C(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+static uint32 sub_800CA53C(uint32 saved_argument);
+
+static uint32 sub_800DEFB0_s11g(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CCBE0(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800CCEC0(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+uint32 sub_800DF048(uint32 first_argument, uint32 second_argument, uint32 third_argument, uint32 fourth_argument);
+
+uint32 sub_800C9144(uint32 actor_address, uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue);
+
+uint32 sub_800C9388(uint32 reference_address, uint32 packed_first, uint32 packed_second, uint32 first_value_address, uint32 second_value_address, uint8 red, uint8 green, uint8 blue, uint32 unused_argument);
+
+uint32 sub_800C9A7C(void);
+uint32 sub_800CA1D4(uint32 actor_address);
+
+uint32 sub_800DF984(uint32 packet_address);
+
+static uint32 sub_800D1574(uint32 object_address, uint32 record_address);
+
+static uint32 sub_800CC9A0_s11g(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+static uint32 sub_800CFFDC_s11g(uint32 actor_address, uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800CCD48(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+uint32 sub_800D02B8(uint32 first_word, uint32 second_word, uint32 third_word, uint32 fourth_word, uint32 fifth_word, uint32 sixth_word);
+
 #endif

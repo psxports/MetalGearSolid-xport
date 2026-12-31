@@ -298,9 +298,20 @@ uint32 sub_800C6DFC(uint32 actor_address)
     duration = r_u32(actor_address + 0x28);
     flags = r_u32(actor_address + 0x34);
     numerator = (progress << 8) - progress;
-    if (duration == 0 || (duration == 0xFFFFFFFF && numerator == 0x80000000))
-        abort();
-    brightness = (uint32)((sint32)numerator / (sint32)duration);
+    if (duration == 0)
+    {
+        brightness = (sint32)numerator < 0 ? 1 : 0xFFFFFFFF;
+        trap(0x1C00);
+    }
+    else if (duration == 0xFFFFFFFF && numerator == 0x80000000)
+    {
+        brightness = 0x80000000;
+        trap(0x1800);
+    }
+    else
+    {
+        brightness = (uint32)((sint32)numerator / (sint32)duration);
+    }
     if (flags & 1)
         brightness = 255 - brightness;
     if (r_u32(0x800AE0A8) == 0)
@@ -981,4 +992,156 @@ uint32 sub_800C8880(uint32 actor_address)
     w_u16(actor_address + 0x24, candidate_bits);
     play_ui_sound(0, 63, 31);
     return 0;
+}
+
+uint32 sub_800C8AF0(uint32 actor_address)
+{
+    sint32 fade_timer;
+    sint32 selected;
+    sint32 color;
+    uint32 timer;
+    uint32 flags;
+    uint32 saved_clock;
+    uint32 pad;
+    uint32 result;
+    uint32 index;
+    uint32 frame;
+    uint32 slot_address;
+    uint32 ordering_address;
+    uint32 ordering_tag;
+    uint32 first_packet;
+    uint32 second_packet;
+    uint32 packet_tag;
+    uint32 closing;
+
+    FUNCTION_MARKER(0x800C8AF0, "vrdemo");
+    fade_timer = r_s16(actor_address + 0x20);
+    closing = fade_timer != 0;
+    if (closing)
+    {
+        if (r_s16(actor_address + 0x22) == 1)
+            w_u16(actor_address + 0x20, (uint32)fade_timer - 1);
+        timer = r_u16(actor_address + 0x20) - 1;
+        color = (29 - (sint16)timer) * 223 / 28 + 32;
+        w_u16(actor_address + 0x20, timer);
+        if (color >= 256)
+            color = 255;
+        frame = r_u32(0x800AE0A0);
+        w_u8(actor_address + (frame << 4) + 0x2E8, (uint32)color);
+        frame = r_u32(0x800AE0A0);
+        w_u8(actor_address + (frame << 4) + 0x2E9, (uint32)color);
+        frame = r_u32(0x800AE0A0);
+        w_u8(actor_address + (frame << 4) + 0x2EA, (uint32)color);
+        goto link_menu_packets;
+    }
+    if (r_u16(0x800B2D62) & 0x800)
+    {
+        if (r_s16(actor_address + 0x2E0) == 0)
+        {
+            result = r_u32(0x800ADB44) & 0x10000000;
+            if (result)
+                return result;
+            result = r_u32(0x800AE0A8) & 4;
+            if (result)
+                return result;
+            sub_800C8A58(actor_address);
+            saved_clock = r_u32(0x800ADB44);
+            w_u16(actor_address + 0x2E0, 1);
+            w_u32(actor_address + 0x30, saved_clock);
+            pad = r_u16(0x800B2D60);
+            w_u32(0x800ADB44, saved_clock | 0x4A0000);
+            w_u16(actor_address + 0x2C, 10);
+            w_u32(actor_address + 0x34, pad & 0x5000);
+        }
+        else
+        {
+            flags = r_u32(0x800AE0A8);
+            saved_clock = r_u32(actor_address + 0x30);
+            w_u16(actor_address + 0x2E0, 0);
+            w_u32(0x800AE0A8, flags & 0xFFFFFFFB);
+            w_u32(0x800ADB44, saved_clock);
+        }
+    }
+    result = (uint32)r_s16(actor_address + 0x2E0);
+    if (result == 0)
+        return result;
+    if (r_u32(0x800ADB44) & 0x10000000)
+    {
+        flags = r_u32(0x800AE0A8);
+        saved_clock = r_u32(actor_address + 0x30);
+        w_u16(actor_address + 0x2E0, 0);
+        w_u32(0x800AE0A8, flags & 0xFFFFFFFB);
+        w_u32(0x800ADB44, saved_clock);
+        return 0xFFFFFFFB;
+    }
+    flags = r_u32(0x800AE0A8);
+    w_u32(0x800AE0A8, flags | 4);
+    set_ui_text_position(160, 80, 18);
+    draw_ui_text(0x800CB928, NULL, 0);
+    selected = r_u16(actor_address + 0x24);
+    w_u16(actor_address + 0x22, (uint32)selected);
+    for (index = 0; index < 3; ++index)
+    {
+        sub_800C981C(0x800C5A74 + index * 120);
+    }
+    sub_800C8880(actor_address);
+    selected = r_s16(actor_address + 0x24);
+    frame = r_u32(0x800AE0A0);
+    sub_800C96D0(actor_address + 0x38, 0x800C5A8C + (uint32)selected * 120, actor_address + frame * 320 + 0x40, actor_address + (frame << 4) + 0x2C0);
+
+link_menu_packets:
+    frame = r_u32(0x800AE0A0);
+    slot_address = 0x800B4358 + (frame << 2);
+    first_packet = actor_address + (frame << 4) + 0x2E4;
+    second_packet = actor_address + (frame << 3) + 0x304;
+    ordering_address = r_u32(slot_address);
+    packet_tag = r_u32(first_packet);
+    ordering_tag = r_u32(ordering_address);
+    w_u32(first_packet, (packet_tag & 0xFF000000) | (ordering_tag & 0xFFFFFF));
+    ordering_address = r_u32(slot_address);
+    ordering_tag = r_u32(ordering_address);
+    w_u32(ordering_address, (ordering_tag & 0xFF000000) | (first_packet & 0xFFFFFF));
+    ordering_address = r_u32(slot_address);
+    packet_tag = r_u32(second_packet);
+    ordering_tag = r_u32(ordering_address);
+    w_u32(second_packet, (packet_tag & 0xFF000000) | (ordering_tag & 0xFFFFFF));
+    ordering_address = r_u32(slot_address);
+    ordering_tag = r_u32(ordering_address);
+    result = (ordering_tag & 0xFF000000) | (second_packet & 0xFFFFFF);
+    w_u32(ordering_address, result);
+    if (closing)
+    {
+        result = (uint32)r_s16(actor_address + 0x20);
+        if (result == 0)
+        {
+            w_u16(0x800B2D42, 0);
+            w_u16(0x800B2D40, 0);
+            selected = r_s16(actor_address + 0x22);
+            flags = r_u32(0x800AE0A8) & 0xFFFFFFFB;
+            w_u32(0x800AE0A8, flags);
+            result = execute_menu_record(0x800C5A74 + (uint32)selected * 120, flags);
+            w_u16(actor_address + 0x2E0, 0);
+        }
+    }
+    return result;
+}
+
+static uint32 sub_800CB7D8(uint32 script_address)
+{
+    uint32 actor_address;
+
+    FUNCTION_MARKER(0x800CB7D8, "vrdemo");
+    w_u32(0x800ADB44, r_u32(0x800ADB44) | 0x004A2000);
+    actor_address = actor_new(6, 756);
+    if (!actor_address)
+    {
+        return 0;
+    }
+    actor_set_named(actor_address, 0x800CB29C, 0x800CB630, 0x800CB974);
+    if (sub_800CB6FC(actor_address, script_address) < 0)
+    {
+        request_actor_destruction(actor_address);
+        return 0;
+    }
+    return actor_address;
 }

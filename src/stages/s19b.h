@@ -94,4 +94,85 @@ uint32 sub_800D4BE0(uint32 actor_address, uint32 position_address, uint32 textur
 
 uint32 sub_800D4D0C(uint32 position_address, uint32 texture_hash);
 
+
+uint32 sub_800CC5C0(uint32 actor_address);
+
+
+uint32 sub_800CCD80(uint32 actor_address);
+
+uint32 sub_800CBF54(uint32 actor_address, uint32 incoming_result);
+uint32 sub_800D4BA0(uint32 actor_address, uint32 incoming_result);
+
+uint32 sub_800C8618(uint32 actor_address);
+
+uint32 sub_800D4E6C(uint32 resource, uint32 model_context);
+
+sint32 sub_800DE7F8(sint32 current, sint32 target);
+sint32 sub_800DE838(sint32 current, sint32 target);
+sint32 sub_800DE858(sint32 current, sint32 target, sint32 factor);
+
+static sint32 sub_800DE818(sint32 current, sint32 target);
+
+sint32 sub_800C6AF4(void);
+
+uint32 sub_800C6B74(uint32 actor_address);
+
+uint32 sub_800C6D30(uint32 actor_address);
+
+uint32 sub_800C6FA8(void);
+
+static uint32 sub_800D1020(uint32 argument, uint32 context);
+uint32 sub_800C73A0(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800C7658(uint32 argument, uint32 context);
+uint32 sub_800CBC98(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800CBE44(uint32 argument, uint32 context);
+uint32 sub_800D0C9C(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D5720(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D5B20(uint32 argument, uint32 context);
+uint32 sub_800D9B50(uint32 actor_address, uint32 argument, uint32 context);
+uint32 sub_800D9F64(uint32 argument, uint32 context);
+
+
+uint32 sub_800C8638(uint32 object_address, uint32 incoming_result);
+uint32 sub_800C86EC(uint32 object_address);
+uint32 sub_800C8740(uint32 object_address);
+uint32 sub_800C8E10(uint32 object_address, uint32 incoming_result);
+uint32 sub_800DC698(uint32 object_address, uint32 incoming_result);
+uint32 sub_800DC740(uint32 object_address);
+uint32 sub_800DC794(uint32 object_address);
+uint32 sub_800DCD74(uint32 object_address, uint32 incoming_result);
+
+uint32 sub_800CAE24(uint32 position_address);
+uint32 sub_800CBED8(uint32 actor_address);
+
+uint32 sub_800C8B40(uint32 actor_address);
+uint32 sub_800D1588(uint32 source_address, uint32 destination_address);
+uint32 sub_800D4AA4(uint32 actor_address, uint32 intensity, uint32 index);
+uint32 sub_800DBB50(uint32 actor_address);
+uint32 sub_800DBB74(uint32 actor_address);
+uint32 sub_800DBB94(uint32 actor_address);
+
+uint32 sub_800D31E8(uint32 actor_address, uint32 argument);
+uint32 sub_800D32F0(uint32 argument);
+uint32 sub_800D950C(uint32 actor_address, uint32 argument);
+uint32 sub_800D9604(uint32 argument);
+
+static uint32 sub_800CDDCC(uint32 value);
+
+uint32 sub_800CFC34(uint32 indices_address, uint32 output_address, uint32 count, uint32 flags_address);
+
+uint32 sub_800D3FB8(uint32 packets_address, uint32 actor_address, uint32 enabled, uint32 side, uint32 mode, uint32 count);
+uint32 sub_800D470C(uint32 actor_address, uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+static uint32 sub_800D4828(uint32 first_argument, uint32 second_argument, uint32 third_argument);
+
+uint32 sub_800D48D8(uint32 saved_argument);
+
+uint32 sub_800D3E18(void);
+uint32 sub_800D4570(uint32 actor_address);
+
+uint32 sub_800E0274(uint32 packet_address);
+
+static uint32 sub_800D4EEC_s19b(uint32 object_address, uint32 record_address);
+
 #endif
